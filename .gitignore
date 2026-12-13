@@ -3,3 +3,6 @@
 *.bak*
 *.rtf
 *.tmp
+*.psd
+*.indd
+assets/graphic/presentation/raw_sources/

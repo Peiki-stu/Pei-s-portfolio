@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>台北住宿行程規劃 ｜ 行程車票預覽</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            page: '#D7D5CB',
+            paper: '#F4F1E9',
+            ink: '#2C3028',
+            muted: '#7A7D74',
+            olive: '#56664C',
+            borderClr: '#A3A196'
+          },
+          fontFamily: {
+            sans: ['"Helvetica Neue"', 'Helvetica', '"PingFang TC"', '"Heiti TC"', '"Microsoft JhengHei"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'Menlo', 'monospace']
+          },
+          boxShadow: {
+            ticket: '0 16px 28px -6px rgba(44, 48, 40, 0.14), 0 6px 12px -4px rgba(44, 48, 40, 0.08)',
+            pop: '0 20px 40px -10px rgba(44, 48, 40, 0.25)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --color-page: #D7D5CB;
+      --color-paper: #F4F1E9;
+      --color-ink: #2C3028;
+      --color-muted: #7A7D74;
+      --color-green: #56664C;
+      --color-border: #A3A196;
+      --spring-physics: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --spring-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--color-page);
+      color: var(--color-ink);
+      font-family: "Helvetica Neue", Helvetica, "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+      scroll-behavior: smooth;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .btn-spring {
+      transition: transform 0.15s var(--spring-physics), background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-spring:hover {
+      transform: scale(1.02) translateY(-1px);
+    }
+    .btn-spring:active {
+      transform: scale(0.96) translateY(1px);
+    }
+
+    /* Ticket Perforations & Notches */
+    .ticket-section {
+      position: relative;
+      background: var(--color-paper);
+      transition: all 0.3s ease;
+    }
+
+    .ticket-perforation {
+      position: relative;
+      border-top: 2px dashed var(--color-border);
+    }
+
+    .ticket-perforation::before,
+    .ticket-perforation::after {
+      content: "";
+      position: absolute;
+      top: -12px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background-color: var(--color-page);
+      z-index: 10;
+      box-shadow: inset 0 1px 2px rgba(44, 48, 40, 0.12);
+    }
+    .ticket-perforation::before {
+      left: -12px;
+    }
+    .ticket-perforation::after {
+      right: -12px;
+    }
+
+    /* Smooth Collapsible Accordion */
+    .accordion-content {
+      overflow: hidden;
+      transition: max-height 0.45s var(--spring-smooth), opacity 0.3s ease, margin-top 0.3s ease;
+      max-height: 2800px;
+      opacity: 1;
+    }
+    .accordion-content.collapsed {
+      max-height: 0 !important;
+      opacity: 0;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      pointer-events: none;
+    }
+
+    .chevron-icon {
+      transition: transform 0.35s var(--spring-physics);
+    }
+    .is-collapsed .chevron-icon {
+      transform: rotate(-90deg);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .nav-pill.active {
+      background-color: var(--color-green);
+      color: var(--color-paper);
+      border-color: var(--color-green);
+    }
+    .nav-pill.active .pill-dot {
+      background-color: var(--color-paper);
+    }
+    .nav-pill.active i {
+      color: var(--color-paper);
+    }
+
+    .ticket-barcode {
+      height: 38px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--color-ink) 0,
+        var(--color-ink) 2px,
+        transparent 2px,
+        transparent 4px,
+        var(--color-ink) 4px,
+        var(--color-ink) 5px,
+        transparent 5px,
+        transparent 8px,
+        var(--color-ink) 8px,
+        var(--color-ink) 11px,
+        transparent 11px,
+        transparent 13px,
+        var(--color-ink) 13px,
+        var(--color-ink) 14px,
+        transparent 14px,
+        transparent 17px,
+        var(--color-ink) 17px,
+        var(--color-ink) 20px
+      );
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body class="min-h-screen text-ink antialiased pb-24" oncontextmenu="return false">
+
+  <!-- ================= TOP READ-ONLY PREVIEW BAR ================= -->
+  <header class="sticky top-0 z-40 w-full bg-[#EAE8E0]/95 backdrop-blur-md border-b border-borderClr/60 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-olive text-paper flex items-center justify-center shadow-sm">
+          <i data-lucide="ticket" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-wider text-ink leading-tight">台北行程車票指南</h1>
+          <p class="text-xs text-muted hidden sm:block">行動端旅遊規劃網頁 · 票券資訊架構與隨身查詢介面</p>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-paper border border-borderClr/70 text-[11px] font-semibold tracking-wider text-olive">
+        <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+        純淨預覽
+      </span>
+    </div>
+
+    <!-- ================= STICKY CATEGORY FILTER PILLS ================= -->
+    <div class="border-t border-borderClr/40 bg-[#DFDDD4]/85 backdrop-blur px-3 py-2 overflow-x-auto no-scrollbar">
+      <div class="max-w-5xl mx-auto flex items-center justify-between gap-3 text-xs">
+        <div id="categoryPillList" class="flex items-center gap-1.5 sm:gap-2">
+          <button type="button" data-filter="all" onclick="filterSection('all')" class="nav-pill active btn-spring px-3 py-1 rounded-lg font-bold text-xs bg-paper/85 border border-borderClr/60 text-ink whitespace-nowrap">
+            全部
+          </button>
+          <button type="button" data-filter="stay-a" onclick="filterSection('stay-a')" class="nav-pill btn-spring px-2.5 py-1 rounded-lg font-semibold text-xs bg-paper/80 border border-borderClr/60 text-muted hover:text-ink hover:bg-paper whitespace-nowrap flex items-center gap-1.5">
+            <span class="pill-dot w-1.5 h-1.5 rounded-full bg-olive"></span>
+            A 住宿確認
+          </button>
+          <button type="button" data-filter="stay-b" onclick="filterSection('stay-b')" class="nav-pill btn-spring px-2.5 py-1 rounded-lg font-semibold text-xs bg-paper/80 border border-borderClr/60 text-muted hover:text-ink hover:bg-paper whitespace-nowrap flex items-center gap-1.5">
+            <span class="pill-dot w-1.5 h-1.5 rounded-full bg-olive"></span>
+            B 住宿確認
+          </button>
+          <button type="button" data-filter="day-1" onclick="filterSection('day-1')" class="nav-pill btn-spring px-2.5 py-1 rounded-lg font-semibold text-xs bg-paper/80 border border-borderClr/60 text-muted hover:text-ink hover:bg-paper whitespace-nowrap flex items-center gap-1">
+            <i data-lucide="calendar" class="w-3 h-3 text-olive"></i>
+            DAY 1 (11/13)
+          </button>
+          <button type="button" data-filter="day-2" onclick="filterSection('day-2')" class="nav-pill btn-spring px-2.5 py-1 rounded-lg font-semibold text-xs bg-paper/80 border border-borderClr/60 text-muted hover:text-ink hover:bg-paper whitespace-nowrap flex items-center gap-1">
+            <i data-lucide="calendar" class="w-3 h-3 text-olive"></i>
+            DAY 2 (11/14)
+          </button>
+          <button type="button" data-filter="day-3" onclick="filterSection('day-3')" class="nav-pill btn-spring px-2.5 py-1 rounded-lg font-semibold text-xs bg-paper/80 border border-borderClr/60 text-muted hover:text-ink hover:bg-paper whitespace-nowrap flex items-center gap-1">
+            <i data-lucide="calendar" class="w-3 h-3 text-olive"></i>
+            DAY 3 (11/15)
+          </button>
+          <button type="button" data-filter="day-4" onclick="filterSection('day-4')" class="nav-pill btn-spring px-2.5 py-1 rounded-lg font-semibold text-xs bg-paper/80 border border-borderClr/60 text-muted hover:text-ink hover:bg-paper whitespace-nowrap flex items-center gap-1">
+            <i data-lucide="calendar" class="w-3 h-3 text-olive"></i>
+            DAY 4 (11/16)
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 flex-shrink-0 pl-2 border-l border-borderClr/40">
+          <button type="button" onclick="toggleAllAccordions()" class="btn-spring px-2.5 py-1 text-[11px] font-bold rounded-lg bg-paper/85 border border-borderClr/60 text-muted hover:text-ink flex items-center gap-1 whitespace-nowrap">
+            <i data-lucide="chevrons-up-down" class="w-3 h-3"></i>
+            <span id="collapseAllLabel">全部收合</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN TICKET STACK ================= -->
+  <main class="w-full max-w-[640px] mx-auto px-3 sm:px-4 pt-6 sm:pt-9">
+    <div id="ticketStack" class="w-full rounded-2xl shadow-ticket overflow-hidden border border-borderClr/80">
+
+      <!-- ================= HEADER TICKET ================= -->
+      <header id="section-header" class="ticket-section p-6 sm:p-9 border-t-[12px] border-olive rounded-t-2xl">
+        <div class="flex items-start justify-between gap-4 mb-3">
+          <div class="flex-1">
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-widest leading-snug">
+              台北住宿行程規劃
+            </h2>
+            <p class="text-sm font-medium text-muted tracking-wide mt-1.5">
+              11／13 五 至 11／16 一
+            </p>
+          </div>
+
+          <div class="flex-shrink-0 text-right flex flex-col items-end">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-olive/30 bg-olive/10 text-olive text-[11px] font-bold tracking-wider uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-olive"></span>
+              PASS NO. 2026-TP
+            </div>
+            <span class="text-[10px] text-muted tracking-widest mt-1">TAIPEI VOYAGE</span>
+          </div>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-dashed border-borderClr/70 flex items-center justify-between text-xs text-muted">
+          <span class="flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-olive"></i> 台灣 • 台北都會區</span>
+          <span class="font-medium text-olive font-mono">2 住宿 • 4 天行程</span>
+        </div>
+      </header>
+
+      <!-- ================= STAY A ================= -->
+      <section id="stay-a" class="ticket-card ticket-section ticket-perforation p-5 sm:p-8 border-t-2 border-dashed border-borderClr">
+        <div class="flex items-center justify-between cursor-pointer gap-2" onclick="toggleCard('stay-a')">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-olive text-paper text-xs font-bold font-mono">A</span>
+            <h3 class="text-lg sm:text-xl font-bold tracking-wide text-ink">A 住宿確認</h3>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-olive/10 text-olive">11／13 五 至 11／15 日</span>
+          </div>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <span class="text-xs text-muted hidden sm:inline font-medium">Warm Houses 暖寓</span>
+            <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-muted"></i>
+          </div>
+        </div>
+
+        <div class="accordion-content mt-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-dotted border-borderClr/80">
+            <div>
+              <p class="text-[11px] font-bold tracking-wider text-muted uppercase">住宿名稱</p>
+              <p class="text-base sm:text-lg font-bold text-ink mt-0.5">Warm Houses 暖寓</p>
+            </div>
+            <a href="https://maps.app.goo.gl/JEbXLyJsM5b6DYw46" target="_blank" rel="noopener noreferrer" class="btn-spring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-olive text-paper text-xs font-bold shadow-xs">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+              開啟 Google 地圖
+            </a>
+          </div>
+
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-b border-dotted border-borderClr/80 text-sm">
+            <div>
+              <dt class="text-[11px] font-bold tracking-wider text-muted">入住方式</dt>
+              <dd class="mt-0.5 font-medium text-ink">自助入住</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold tracking-wider text-muted">主要住客</dt>
+              <dd class="mt-0.5 font-medium text-ink">綺、妤、蓁</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold tracking-wider text-muted">房型規格</dt>
+              <dd class="mt-0.5 font-medium text-ink">三人房</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold tracking-wider text-muted">預估總金額</dt>
+              <dd class="mt-0.5 font-bold text-olive">NTD 6825（預定尚未扣款）</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold tracking-wider text-muted">進房時間</dt>
+              <dd class="mt-0.5 font-medium text-ink">11/13 五 16:00 後</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold tracking-wider text-muted">退房時間</dt>
+              <dd class="mt-0.5 font-medium text-ink">11/15 日 11:00 前</dd>
+            </div>
+          </dl>
+
+          <div class="pt-4">
+            <p class="text-[11px] font-bold tracking-wider text-muted mb-1">注意事項</p>
+            <p class="text-sm text-ink/90 leading-relaxed bg-[#EBE7DC]/70 border border-borderClr/40 rounded-xl px-3.5 py-2.5">
+              無電梯 無每日清潔服務 / 行天宮走路6分鐘
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= STAY B ================= -->
+      <section id="stay-b" class="ticket-card ticket-section ticket-perforation p-5 sm:p-8 border-t-2 border-dashed border-borderClr">
+        <div class="flex items-center justify-between cursor-pointer gap-2" onclick="toggleCard('stay-b')">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-olive text-paper text-xs font-bold font-mono">B</span>
+            <h3 class="text-lg sm:text-xl font-bold tracking-wide text-ink">B 住宿確認</h3>
+            <span class="text-xs font-bold px-2 py-0.5 rounded bg-olive/10 text-olive">11/15 日 至 11/16 一</span>
+          </div>
+          <div class="flex items-center gap-2 flex-shrink-0">
+            <span class="text-xs text-muted hidden sm:inline font-medium">拾光行旅</span>
+            <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-muted"></i>
+          </div>
+        </div>
+
+        <div class="accordion-content mt-5">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-dotted border-borderClr/80">
+            <div>
+              <p class="text-[11px] font-bold tracking-wider text-muted uppercase">住宿名稱</p>
+              <p class="text-base sm:text-lg font-bold text-ink mt-0.5">拾光行旅</p>
+            </div>
+            <a href="https://www.google.com/maps/search/?api=1&query=%E6%8B%BE%E5%85%89%E8%A1%8C%E6%97%85" target="_blank" rel="noopener noreferrer" class="btn-spring inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-olive text-paper text-xs font-bold shadow-xs">
+              <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+              開啟 Google 地圖
+            </a>
+          </div>
+
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4 py-4 border-b border-dotted border-borderClr/80 text-sm">
+            <div>
+              <dt class="text-[11px] font-bold tracking-wider text-muted">入住方式</dt>
+              <dd class="mt-0.5 font-medium text-ink">櫃台辦理 / 自助入住</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold tracking-wider text-muted">主要住客</dt>
+              <dd class="mt-0.5 font-medium text-ink">綺、妤、蓁</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold tracking-wider text-muted">房型規格</dt>
+              <dd class="mt-0.5 font-medium text-ink">「豪華三人房」早鳥房價：2,480 元</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold tracking-wider text-muted">預估總金額</dt>
+              <dd class="mt-0.5 font-bold text-olive">NTD 180（預定尚未扣款，總金額 2480 - 2300）</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold tracking-wider text-muted">進房時間</dt>
+              <dd class="mt-0.5 font-medium text-ink">11/15 日 15:00 後</dd>
+            </div>
+            <div>
+              <dt class="text-[11px] font-bold tracking-wider text-muted">退房時間</dt>
+              <dd class="mt-0.5 font-medium text-ink">11/16 一 11:00 前</dd>
+            </div>
+          </dl>
+
+          <div class="pt-4">
+            <p class="text-[11px] font-bold tracking-wider text-muted mb-1">注意事項</p>
+            <p class="text-sm text-ink/90 leading-relaxed whitespace-pre-line bg-[#EBE7DC]/70 border border-borderClr/40 rounded-xl px-3.5 py-2.5">補助優惠：
+－國旅補助平日住宿券 800
+－Taiwan pass 平日住宿抵用券 1500</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DAY 1 ================= -->
+      <section id="day-1" class="ticket-card ticket-section ticket-perforation p-5 sm:p-8 border-t-2 border-dashed border-borderClr">
+        <div class="flex items-center justify-between cursor-pointer gap-2" onclick="toggleCard('day-1')">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="inline-flex items-center justify-center px-2.5 h-7 rounded-lg bg-olive text-paper text-xs font-bold font-mono">DAY 1</span>
+            <h3 class="text-lg sm:text-xl font-bold tracking-wide text-ink">11/13 五</h3>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-olive/10 text-olive">無打掃無電梯</span>
+          </div>
+          <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-muted flex-shrink-0"></i>
+        </div>
+
+        <div class="accordion-content mt-5 space-y-5">
+          <div>
+            <p class="text-[11px] font-bold tracking-wider text-muted mb-1.5">當日行程備忘</p>
+            <div class="text-sm text-ink leading-7 whitespace-pre-line bg-[#EBE7DC]/65 border border-borderClr/40 rounded-xl px-4 py-3">✨夢幻午餐 饗 ajoy 餐卷
+16:00 後入住 Warm Houses 暖寓 行天宮站走6分
+附近逛
+信義 青春雞 潮流怪怪店 有賣炸雞
+古亭 阿夢咖啡廳 義大利麵 創意料理 （追蹤很久的私廚</div>
+          </div>
+
+          <div>
+            <p class="text-[11px] font-bold tracking-wider text-muted mb-2 flex items-center gap-1">
+              <i data-lucide="map-pinned" class="w-3.5 h-3.5 text-olive"></i> 相關地標與地圖導航
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <a href="https://www.google.com/maps/search/?api=1&query=Warm%20Houses%20%E6%9A%96%E5%AF%93" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">Warm Houses 暖寓</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">台北市中山區民權東路二段</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E9%A5%97%20ajoy" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">饗 ajoy</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">台北101</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E5%A4%A2%E5%92%96%E5%95%A1%E5%BB%B3" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">阿夢咖啡廳</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">西門站搭公車到三元街 10分鐘</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E9%9D%92%E6%98%A5%E9%9B%9E%20%E6%BD%AE%E6%B5%81%E6%80%AA%E6%80%AA%E5%BA%97%20%E6%9C%89%E8%B3%A3%E7%82%B8%E9%9B%9E" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">青春雞 潮流怪怪店 有賣炸雞</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">101附近 信義 吳興街</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DAY 2 ================= -->
+      <section id="day-2" class="ticket-card ticket-section ticket-perforation p-5 sm:p-8 border-t-2 border-dashed border-borderClr">
+        <div class="flex items-center justify-between cursor-pointer gap-2" onclick="toggleCard('day-2')">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="inline-flex items-center justify-center px-2.5 h-7 rounded-lg bg-olive text-paper text-xs font-bold font-mono">DAY 2</span>
+            <h3 class="text-lg sm:text-xl font-bold tracking-wide text-ink">11/14 六</h3>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-olive/10 text-olive">市區探索</span>
+          </div>
+          <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-muted flex-shrink-0"></i>
+        </div>
+
+        <div class="accordion-content mt-5 space-y-5">
+          <div>
+            <p class="text-[11px] font-bold tracking-wider text-muted mb-1.5">當日行程備忘</p>
+            <div class="text-sm text-ink leading-7 whitespace-pre-line bg-[#EBE7DC]/65 border border-borderClr/40 rounded-xl px-4 py-3">🌟逛街
+中山區、赤峰街、臨江/通化夜市、
+🌟美食
+東輝韓食館 馬鈴薯豬骨、銅板烤肉 CP值高
+川 Kawa 干貝燉飯
+塩琉 拉麵
+阿洋義式冰淇淋
+遠了點
+士林 東京家庭義大利麵</div>
+          </div>
+
+          <div>
+            <p class="text-[11px] font-bold tracking-wider text-muted mb-2 flex items-center gap-1">
+              <i data-lucide="map-pinned" class="w-3.5 h-3.5 text-olive"></i> 相關地標與地圖導航
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <a href="https://www.google.com/maps/search/?api=1&query=%E8%87%A8%E6%B1%9F%2F%E9%80%9A%E5%8C%96%E5%A4%9C%E5%B8%82" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">臨江/通化夜市</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">信義安和站</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E6%9D%B1%E8%BC%9D%E9%9F%93%E9%A3%9F%E9%A4%A8" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">東輝韓食館</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">需要預約訂位！ 行天宮站</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E3%82%88%E3%82%8B-Yoru%20by%20Dennis%20Wang" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">よる-Yoru by Dennis Wang</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">行天宮搭41公車</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E9%98%BF%E6%B4%8B%E7%BE%A9%E5%BC%8F%E5%86%B0%E6%B7%87%E6%B7%8B" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">阿洋義式冰淇淋</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">開啟 Google 地圖查看位置</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E5%A1%A9%E7%90%89" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">塩琉</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">開啟 Google 地圖查看位置</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E5%A3%AB%E6%9E%97%20%E6%9D%B1%E4%BA%AC%E5%AE%B6%E5%BA%AD%E7%BE%A9%E5%A4%A7%E5%88%A9%E9%BA%B5" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">士林 東京家庭義大利麵</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">開啟 Google 地圖查看位置</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DAY 3 ================= -->
+      <section id="day-3" class="ticket-card ticket-section ticket-perforation p-5 sm:p-8 border-t-2 border-dashed border-borderClr">
+        <div class="flex items-center justify-between cursor-pointer gap-2" onclick="toggleCard('day-3')">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="inline-flex items-center justify-center px-2.5 h-7 rounded-lg bg-olive text-paper text-xs font-bold font-mono">DAY 3</span>
+            <h3 class="text-lg sm:text-xl font-bold tracking-wide text-ink">11/15 日</h3>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-olive/10 text-olive">今日退房換宿 • 頒獎典禮</span>
+          </div>
+          <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-muted flex-shrink-0"></i>
+        </div>
+
+        <div class="accordion-content mt-5 space-y-5">
+          <div>
+            <p class="text-[11px] font-bold tracking-wider text-muted mb-1.5">當日行程備忘</p>
+            <div class="text-sm text-ink leading-7 whitespace-pre-line bg-[#EBE7DC]/65 border border-borderClr/40 rounded-xl px-4 py-3">11:00 前退房 行李寄放
+交通 - 搭車約 15~20 分鐘
+11:30 - 14:30 徐州庭園 頒獎典禮
+15:00 後可入住 拾光行旅
+寧夏夜市
+披薩有張臉
+Solo Pizza Napoletana 台北店</div>
+          </div>
+
+          <div>
+            <p class="text-[11px] font-bold tracking-wider text-muted mb-2 flex items-center gap-1">
+              <i data-lucide="map-pinned" class="w-3.5 h-3.5 text-olive"></i> 相關地標與地圖導航
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <a href="https://www.google.com/maps/search/?api=1&query=%E5%BE%90%E5%B7%9E%E8%B7%AF2%E8%99%9F%E5%BA%AD%E5%9C%92%E6%9C%83%E9%A4%A8" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">徐州路2號庭園會館</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">台北市中正區徐州路2號</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E6%8B%BE%E5%85%89%E8%A1%8C%E6%97%85" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">拾光行旅</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">台北市大同區</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E5%AF%A7%E5%A4%8F%E5%A4%9C%E5%B8%82" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">寧夏夜市</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">台北市大同區</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=Aki%20matcha%20bar" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">Aki matcha bar</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">抹茶店</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= DAY 4 ================= -->
+      <section id="day-4" class="ticket-card ticket-section ticket-perforation p-5 sm:p-8 border-t-2 border-dashed border-borderClr">
+        <div class="flex items-center justify-between cursor-pointer gap-2" onclick="toggleCard('day-4')">
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <span class="inline-flex items-center justify-center px-2.5 h-7 rounded-lg bg-olive text-paper text-xs font-bold font-mono">DAY 4</span>
+            <h3 class="text-lg sm:text-xl font-bold tracking-wide text-ink">11/16 一</h3>
+            <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-olive/10 text-olive">退房啦～</span>
+          </div>
+          <i data-lucide="chevron-down" class="chevron-icon w-4 h-4 text-muted flex-shrink-0"></i>
+        </div>
+
+        <div class="accordion-content mt-5 space-y-5">
+          <div>
+            <p class="text-[11px] font-bold tracking-wider text-muted mb-1.5">當日行程備忘</p>
+            <div class="text-sm text-ink leading-7 whitespace-pre-line bg-[#EBE7DC]/65 border border-borderClr/40 rounded-xl px-4 py-3">11:00 前退房！
+大稻埕碼頭 老街 文青小店
+永樂市場美食 起酥蛋糕 伴手禮
+抹茶店</div>
+          </div>
+
+          <div>
+            <p class="text-[11px] font-bold tracking-wider text-muted mb-2 flex items-center gap-1">
+              <i data-lucide="map-pinned" class="w-3.5 h-3.5 text-olive"></i> 相關地標與地圖導航
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <a href="https://www.google.com/maps/search/?api=1&query=%E5%8A%A0%E7%A6%8F%E5%A5%87%E5%A3%AB%E8%9B%8B%E7%B3%95%E5%B0%88%E9%96%80%E5%BA%97" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">加福奇士蛋糕專門店</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">開啟 Google 地圖查看位置</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E6%B0%B8%E6%A8%82%E5%B8%82%E5%A0%B4" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">永樂市場</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">開啟 Google 地圖查看位置</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+              <a href="https://www.google.com/maps/search/?api=1&query=%E5%93%81%20PIN%20TH%C3%89%20SAVOR" target="_blank" rel="noopener noreferrer" class="btn-spring flex items-center justify-between gap-2 p-3 rounded-xl bg-paper border border-borderClr/60 hover:border-olive">
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-ink truncate">品 PIN THÉ SAVOR</p>
+                  <p class="text-[11px] text-muted truncate mt-0.5">城隍廟對面</p>
+                </div>
+                <i data-lucide="external-link" class="w-3.5 h-3.5 text-olive flex-shrink-0"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= FOOTER TICKET STUB ================= -->
+      <footer class="ticket-section ticket-perforation p-6 sm:p-7 bg-[#EFECE3] border-b border-borderClr rounded-b-2xl">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+          <div class="flex items-center gap-3">
+            <div class="ticket-barcode w-32 hidden sm:block"></div>
+            <div>
+              <p class="text-xs font-bold tracking-widest text-ink">TAIPEI CITY DISCOVERY PASS</p>
+              <p class="text-[11px] text-muted">祝旅途愉快 • Happy travels &amp; pleasant stay</p>
+            </div>
+          </div>
+          <span class="text-[11px] font-mono tracking-wider text-muted">PORTFOLIO READ-ONLY EDITION</span>
+        </div>
+      </footer>
+
+    </div>
+  </main>
+
+  <!-- ================= FLOATING SCROLL TO TOP ================= -->
+  <div class="fixed bottom-6 right-6 z-30">
+    <button type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="回到頂部" class="btn-spring w-11 h-11 rounded-full bg-paper border border-borderClr shadow-pop flex items-center justify-center text-ink hover:text-olive hover:border-olive">
+      <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+  </div>
+
+  <!-- ================= MINIMAL READ-ONLY INTERACTION SCRIPT ================= -->
+  <script>
+    let allCollapsed = false;
+
+    function filterSection(targetId) {
+      document.querySelectorAll('.nav-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === targetId);
+      });
+
+      document.querySelectorAll('.ticket-card').forEach(card => {
+        const show = targetId === 'all' || card.id === targetId;
+        card.classList.toggle('hidden', !show);
+        if (show && targetId !== 'all') {
+          card.classList.remove('is-collapsed');
+          const content = card.querySelector('.accordion-content');
+          if (content) content.classList.remove('collapsed');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleCard(sectionId) {
+      const card = document.getElementById(sectionId);
+      if (!card) return;
+      const content = card.querySelector('.accordion-content');
+      if (!content) return;
+      const willCollapse = !content.classList.contains('collapsed');
+      content.classList.toggle('collapsed', willCollapse);
+      card.classList.toggle('is-collapsed', willCollapse);
+    }
+
+    function toggleAllAccordions() {
+      allCollapsed = !allCollapsed;
+      document.querySelectorAll('.ticket-card:not(.hidden)').forEach(card => {
+        const content = card.querySelector('.accordion-content');
+        if (content) content.classList.toggle('collapsed', allCollapsed);
+        card.classList.toggle('is-collapsed', allCollapsed);
+      });
+      const label = document.getElementById('collapseAllLabel');
+      if (label) label.textContent = allCollapsed ? '全部展開' : '全部收合';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>

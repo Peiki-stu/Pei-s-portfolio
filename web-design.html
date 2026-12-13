@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>網頁設計 — 郭佩綺 作品集</title>
+  <link rel="icon" href="/favicon.ico" />
+  <meta name="description" content="網頁設計與數位介面作品：商業電商平台「陌生益所」與自主企劃旅遊互動網頁。">
+
+  <!-- Open Graph / 社群分享預覽 -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="網頁設計 — 郭佩綺 作品集">
+  <meta property="og:description" content="網頁設計與數位介面作品：商業電商平台「陌生益所」與自主企劃旅遊互動網頁。">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Peiki-stu/Pei-s-portfolio/main/assets/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/Peiki-stu/Pei-s-portfolio/main/assets/og-cover.png">
+
+  <!-- 字型 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fdfbf4;
+      --text: #2b2725;
+      --text-muted: #6b635e;
+      --accent: #967155;
+      --line: rgba(150, 113, 85, 0.18);
+      --card-bg: rgba(150, 113, 85, 0.035);
+      --placeholder-bg: rgba(150, 113, 85, 0.06);
+      --tag-bg: rgba(150, 113, 85, 0.08);
+      --font-title: "Noto Serif TC", serif;
+      --font-body: "Noto Sans TC", sans-serif;
+      --font-mono: "Space Mono", monospace;
+      --max-width: 1240px;
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #12100e;
+      --text: #f2ece4;
+      --text-muted: #a39990;
+      --accent: #d99b64;
+      --line: rgba(217, 155, 100, 0.2);
+      --card-bg: rgba(217, 155, 100, 0.04);
+      --placeholder-bg: rgba(217, 155, 100, 0.065);
+      --tag-bg: rgba(217, 155, 100, 0.1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* 頂部導覽列（與全站分類頁一致） */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(253, 251, 244, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    [data-theme="dark"] .site-header {
+      background-color: rgba(18, 16, 14, 0.92);
+    }
+
+    .navbar {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1.1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: var(--font-title);
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--text);
+      white-space: nowrap;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .logo:hover {
+      color: var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      transition: color 0.25s ease;
+      position: relative;
+      white-space: nowrap;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--accent);
+      border-radius: 1px;
+    }
+
+    .theme-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.1rem;
+      cursor: pointer;
+      padding: 4px;
+      line-height: 1;
+      transition: transform 0.3s var(--ease-spring);
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.2) rotate(15deg);
+    }
+
+    .btn-contact {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: var(--font-title);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      border: 1px solid var(--text);
+      color: var(--text);
+      background-color: transparent;
+      cursor: pointer;
+      transition: all 0.3s var(--ease-smooth);
+      white-space: nowrap;
+    }
+
+    .btn-contact:hover {
+      background-color: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+      box-shadow: 0 0 16px rgba(217, 155, 100, 0.35);
+      transform: translateY(-1px);
+    }
+
+    [data-theme="dark"] .btn-contact:hover {
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.22);
+    }
+
+    /* 主容器 */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 2rem;
+      flex: 1;
+    }
+
+    /* 頁面引言 Hero */
+    .hero-section {
+      padding: 4.5rem 0 3.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-title);
+      font-size: clamp(2rem, 4.2vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: 2px;
+      line-height: 1.3;
+      margin-bottom: 1rem;
+    }
+
+    .hero-description {
+      max-width: 680px;
+      font-size: 0.96rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      letter-spacing: 0.4px;
+    }
+
+    /* 區塊通用標題列 */
+    .project-block {
+      padding: 4rem 0;
+    }
+
+    .project-block + .project-block {
+      border-top: 1px solid var(--line);
+    }
+
+    .block-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+      flex-wrap: wrap;
+    }
+
+    .block-label {
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      letter-spacing: 2.4px;
+      color: var(--accent);
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .block-count {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+    }
+
+    /* =========================================
+       第一區塊：商業接案（活動圖設計 → 品牌網頁設計）
+       ========================================= */
+    .block-link {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 1.2px;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 2px;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .block-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .commercial-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .commercial-collage {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 6px;
+      padding: 8px;
+      background-color: var(--placeholder-bg);
+    }
+
+    .collage-main {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+    }
+
+    .collage-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.55s var(--ease-smooth);
+    }
+
+    .collage-tiles {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      gap: 6px;
+      height: 100%;
+    }
+
+    .collage-tile {
+      overflow: hidden;
+      border-radius: 6px;
+      border: 1px solid var(--line);
+      background-color: var(--bg);
+    }
+
+    .collage-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s var(--ease-smooth);
+    }
+
+    .web-card:hover .collage-main img,
+    .web-card:hover .collage-tile img {
+      transform: scale(1.035);
+    }
+
+    .web-card-img--top {
+      object-position: top center;
+    }
+
+    .card-overlay {
+      position: absolute;
+      bottom: 16px;
+      right: 16px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .card-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 1px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(18, 16, 14, 0.85);
+      color: #f2ece4;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      transform: translate3d(0, 8px, 0);
+      opacity: 0;
+      transition: transform 0.35s var(--ease-spring),
+                  opacity 0.25s ease,
+                  background-color 0.25s ease;
+    }
+
+    .web-card:hover .card-pill {
+      transform: translate3d(0, 0, 0);
+      opacity: 1;
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .project-meta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 1.6px;
+      color: var(--accent);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.25rem;
+    }
+
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.6px;
+      color: var(--text-muted);
+      background-color: var(--tag-bg);
+      border: 1px solid var(--line);
+      padding: 4px 10px;
+      border-radius: 4px;
+      transition: border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .web-card:hover .project-tag {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .project-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      margin-top: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 1px;
+      color: var(--text);
+      padding-bottom: 3px;
+      border-bottom: 1px solid var(--line);
+      width: fit-content;
+      transition: color 0.25s ease, border-color 0.25s ease, gap 0.3s var(--ease-spring);
+    }
+
+    .web-card:hover .project-cta {
+      color: var(--accent);
+      border-color: var(--accent);
+      gap: 0.7rem;
+    }
+
+    /* =========================================
+       第二區塊：自主企劃與網頁設計（1x3 Grid）
+       桌機 3 欄 · 平板 2 欄 · 手機單欄
+       ========================================= */
+    .personal-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .web-card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background-color: var(--card-bg);
+      overflow: hidden;
+      transition: border-color 0.35s ease, box-shadow 0.4s ease, transform 0.4s var(--ease-spring);
+    }
+
+    .web-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 16px 36px rgba(43, 39, 37, 0.08);
+      transform: translateY(-5px);
+    }
+
+    [data-theme="dark"] .web-card:hover {
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+    }
+
+    /* 16:10 圖片容器 */
+    .web-card-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background-color: var(--placeholder-bg);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .media-placeholder {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 1.25rem;
+      text-align: center;
+      color: var(--text-muted);
+      background:
+        radial-gradient(circle at 20% 20%, var(--tag-bg), transparent 55%),
+        var(--placeholder-bg);
+    }
+
+    .media-placeholder-index {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 2.2px;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .media-placeholder-hint {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.5px;
+      opacity: 0.72;
+      word-break: break-all;
+    }
+
+    .web-card-img {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s var(--ease-smooth), opacity 0.3s ease;
+    }
+
+    .web-card:hover .web-card-img {
+      transform: scale(1.035);
+    }
+
+    .web-card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1.5rem 1.45rem 1.6rem;
+      gap: 0.75rem;
+    }
+
+    .web-card-title {
+      font-family: var(--font-title);
+      font-size: 1.28rem;
+      font-weight: 600;
+      letter-spacing: 0.8px;
+      line-height: 1.4;
+      color: var(--text);
+      transition: color 0.3s ease;
+    }
+
+    .web-card:hover .web-card-title {
+      color: var(--accent);
+    }
+
+    .web-card-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      letter-spacing: 0.25px;
+    }
+
+    .web-card-footer {
+      margin-top: auto;
+      padding-top: 0.9rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    /* 滾動進場微動效 */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+    /* 頁尾 */
+    .site-footer {
+      margin-top: 3rem;
+      padding: 3rem 2rem;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    .footer-cta {
+      font-family: var(--font-title);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text);
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .footer-contact-line {
+      margin-bottom: 6px;
+    }
+
+    .site-footer a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s ease;
+    }
+
+    .site-footer a:hover {
+      color: var(--text);
+    }
+
+    .footer-copyright {
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    /* 平板版：2 欄 */
+    @media (max-width: 1024px) {
+      .commercial-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      .personal-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+      }
+    }
+
+    /* 手機版：單欄 */
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0.9rem 1.25rem;
+        flex-wrap: wrap;
+        row-gap: 10px;
+      }
+
+      .logo {
+        font-size: 1rem;
+        letter-spacing: 1px;
+      }
+
+      .nav-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+        padding-top: 10px;
+        border-top: 1px solid var(--line);
+        flex-wrap: wrap;
+      }
+
+      .nav-link {
+        font-size: 0.85rem;
+      }
+
+      .btn-contact {
+        padding: 5px 12px;
+        font-size: 12px;
+      }
+
+      .container {
+        padding: 0 1.25rem;
+      }
+
+      .hero-section {
+        padding: 3rem 0 2.25rem;
+      }
+
+      .project-block {
+        padding: 2.75rem 0;
+      }
+
+      .personal-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部導覽列（維持原有分類標籤與深淺色切換按鈕） -->
+  <header class="site-header">
+    <nav class="navbar">
+      <a href="index.html" class="logo">郭佩綺 · 作品集</a>
+      <div class="nav-right">
+        <a href="web-design.html" class="nav-link active">網頁設計</a>
+        <a href="animal-teeth.html" class="nav-link">專題製作</a>
+        <a href="graphic-design.html" class="nav-link">平面設計</a>
+        <a href="video.html" class="nav-link">影片剪輯</a>
+        <button id="theme-toggle" class="theme-btn" aria-label="切換色彩模式" title="切換色彩模式">
+          <span class="theme-icon">☀️</span>
+        </button>
+        <a href="mailto:spad9111@gmail.com?subject=%E3%80%90%E5%B0%88%E6%A1%88%E5%90%88%E4%BD%9C%E8%A9%A2%E5%83%B9%E3%80%91%E7%B6%B2%E9%A0%81%E8%A8%AD%E8%A8%88%20%2F%20%E8%A6%96%E8%A6%BA%E6%8E%92%E7%89%88&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A8%8E%E8%AB%96%E5%B0%88%E6%A1%88%E5%90%88%E4%BD%9C%EF%BC%8C%E4%BB%A5%E4%B8%8B%E7%82%BA%E5%B0%88%E6%A1%88%E9%9C%80%E6%B1%82%E8%B3%87%E8%A8%8A%EF%BC%9A%0D%0A%0D%0A1.%20%E5%B0%88%E6%A1%88%E5%90%8D%E7%A8%B1%EF%BC%9A%0D%0A2.%20%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE%EF%BC%9A%0D%0A3.%20%E5%8F%83%E8%80%83%E9%A2%A8%E6%A0%BC%EF%BC%9A%0D%0A4.%20%E9%A0%90%E8%A8%88%E6%99%82%E7%A8%8B%EF%BC%9A%0D%0A5.%20%E9%A0%90%E7%AE%97%E7%AF%84%E5%9C%8D%EF%BC%9A%0D%0A6.%20%E5%85%B6%E4%BB%96%E8%A3%9C%E5%85%85%EF%BC%9A" class="btn-contact" title="合作洽詢：歡迎來信討論需求與報價">合作洽詢</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+
+    <!-- 頁面標題區 -->
+    <section class="hero-section fade-in">
+      <p class="hero-eyebrow">WEB DESIGN &amp; DIGITAL EDITORIAL</p>
+      <h1 class="hero-title">網頁設計</h1>
+      <p class="hero-description">
+        整合品牌視覺美學、資訊架構與響應式網頁切版，涵蓋商業電商平台企劃以及自主企劃的數位小誌與旅遊規劃網頁。
+      </p>
+    </section>
+
+    <!-- =========================================
+         第一區塊：商業接案（優先展示：活動圖設計 → 品牌網頁設計）
+         ========================================= -->
+    <section class="project-block fade-in" aria-labelledby="commercial-heading">
+      <div class="block-header">
+        <span class="block-label" id="commercial-heading">COMMERCIAL PROJECT · 商業接案</span>
+        <a href="stranger.html" class="block-link">查看陌生益所完整專案 →</a>
+      </div>
+
+      <div class="commercial-grid">
+
+        <!-- 01-A / 活動圖設計（第一順位展示） -->
+        <article class="web-card-wrap">
+          <a href="stranger.html" class="web-card" aria-label="查看 陌生益所 活動圖設計完整內容">
+            <div class="web-card-media">
+              <div class="commercial-collage">
+                <div class="collage-main">
+                  <img src="assets/course-activity.png" alt="陌生益所 課程活動主視覺設計" loading="eager">
+                </div>
+                <div class="collage-tiles">
+                  <div class="collage-tile">
+                    <img src="assets/poster-0501.jpg" alt="陌生益所 活動海報 0501" loading="eager">
+                  </div>
+                  <div class="collage-tile">
+                    <img src="assets/poster-0502.jpg" alt="陌生益所 活動海報 0502" loading="eager">
+                  </div>
+                  <div class="collage-tile">
+                    <img src="assets/poster-0503.jpg" alt="陌生益所 活動海報 0503" loading="eager">
+                  </div>
+                  <div class="collage-tile">
+                    <img src="assets/poster-0605.jpg" alt="陌生益所 活動海報 0605" loading="eager">
+                  </div>
+                </div>
+              </div>
+              <div class="card-overlay" aria-hidden="true">
+                <span class="card-pill">View Project ↗</span>
+              </div>
+            </div>
+
+            <div class="web-card-body">
+              <div class="project-meta">
+                <span>01-A</span>
+                <span>/</span>
+                <span>COMMERCIAL · 活動圖設計</span>
+              </div>
+              <h2 class="web-card-title">陌生益所 · 活動圖設計</h2>
+              <p class="web-card-subtitle">整理課程資訊並設計活動圖文，維持與官網一致的視覺風格，建立清晰順暢的閱讀動線。</p>
+
+              <div class="web-card-footer">
+                <div class="tag-list">
+                  <span class="project-tag">Campaign Visual</span>
+                  <span class="project-tag">Social Graphics</span>
+                  <span class="project-tag">Brand Consistency</span>
+                </div>
+                <span class="project-cta">View Full Project ↗</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- 01-B / 陌生益所品牌網頁設計（第二順位展示） -->
+        <article class="web-card-wrap">
+          <a href="stranger.html" class="web-card" aria-label="查看 陌生益所 品牌網頁設計完整內容">
+            <div class="web-card-media">
+              <img
+                src="assets/web-mockup.jpg"
+                alt="陌生益所 品牌網頁設計"
+                class="web-card-img web-card-img--top"
+                loading="eager"
+              >
+              <div class="card-overlay" aria-hidden="true">
+                <span class="card-pill">View Project ↗</span>
+              </div>
+            </div>
+
+            <div class="web-card-body">
+              <div class="project-meta">
+                <span>01-B</span>
+                <span>/</span>
+                <span>COMMERCIAL · 品牌網頁設計</span>
+              </div>
+              <h2 class="web-card-title">陌生益所 · 品牌網頁設計</h2>
+              <p class="web-card-subtitle">運用 AI 輔助設計網頁並整合至電商後台，整體視覺選用柔和大地色系呈現。</p>
+
+              <div class="web-card-footer">
+                <div class="tag-list">
+                  <span class="project-tag">E-Commerce</span>
+                  <span class="project-tag">Web Design</span>
+                  <span class="project-tag">Workflow Tool</span>
+                </div>
+                <span class="project-cta">View Full Project ↗</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- =========================================
+         第二區塊：自主企劃與網頁設計（1x3 Grid）
+         ========================================= -->
+    <section class="project-block fade-in" aria-labelledby="personal-heading">
+      <div class="block-header">
+        <span class="block-label" id="personal-heading">PERSONAL WEB PROJECTS · 自主企劃與網頁設計</span>
+        <span class="block-count">03 PROJECTS</span>
+      </div>
+
+      <div class="personal-grid">
+
+        <!-- 02 / 沖繩旅遊電子小誌 -->
+        <article class="web-card-wrap">
+          <a href="projects/okinawa-zine.html" target="_blank" rel="noopener noreferrer" class="web-card" aria-label="開啟 沖繩旅遊電子小誌 互動網頁作品">
+            <div class="web-card-media">
+              <div class="media-placeholder" aria-hidden="true">
+                <span class="media-placeholder-index">02 · 16:10 COVER</span>
+                <span class="media-placeholder-hint">assets/images/web-okinawa-zine.jpg</span>
+              </div>
+              <img
+                src="assets/images/web-okinawa-zine.jpg"
+                alt="沖繩旅遊電子小誌 網頁設計預覽"
+                class="web-card-img"
+                loading="lazy"
+                onerror="this.style.opacity='0'"
+              >
+              <div class="card-overlay" aria-hidden="true">
+                <span class="card-pill">View Project ↗</span>
+              </div>
+            </div>
+
+            <div class="web-card-body">
+              <div class="project-meta">
+                <span>02</span>
+                <span>/</span>
+                <span>2026</span>
+              </div>
+              <h3 class="web-card-title">沖繩旅遊電子小誌</h3>
+              <p class="web-card-subtitle">數位編輯排版 · 響應式網頁切版與沉浸式閱讀動線設計</p>
+
+              <div class="web-card-footer">
+                <div class="tag-list">
+                  <span class="project-tag">Web Design</span>
+                  <span class="project-tag">Editorial Layout</span>
+                  <span class="project-tag">RWD</span>
+                </div>
+                <span class="project-cta">View Project ↗</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- 03 / 旅遊規劃 -->
+        <article class="web-card-wrap">
+          <a href="projects/taipei-trip-planner.html" target="_blank" rel="noopener noreferrer" class="web-card" aria-label="開啟 旅遊規劃 互動網頁作品">
+            <div class="web-card-media">
+              <div class="media-placeholder" aria-hidden="true">
+                <span class="media-placeholder-index">03 · 16:10 COVER</span>
+                <span class="media-placeholder-hint">assets/images/web-travel-01.jpg</span>
+              </div>
+              <img
+                src="assets/images/web-travel-01.jpg"
+                alt="旅遊規劃 行動端旅遊規劃網頁預覽"
+                class="web-card-img"
+                loading="lazy"
+                onerror="this.style.opacity='0'"
+              >
+              <div class="card-overlay" aria-hidden="true">
+                <span class="card-pill">View Project ↗</span>
+              </div>
+            </div>
+
+            <div class="web-card-body">
+              <div class="project-meta">
+                <span>03</span>
+                <span>/</span>
+                <span>2026</span>
+              </div>
+              <h3 class="web-card-title">旅遊規劃</h3>
+              <p class="web-card-subtitle">行動端旅遊規劃網頁 · 行程資訊架構與隨身查詢介面</p>
+
+              <div class="web-card-footer">
+                <div class="tag-list">
+                  <span class="project-tag">Mobile First</span>
+                  <span class="project-tag">Information Architecture</span>
+                </div>
+                <span class="project-cta">View Project ↗</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+        <!-- 04 / 旅遊規劃 -->
+        <article class="web-card-wrap">
+          <a href="projects/shanhai-trippass.html" target="_blank" rel="noopener noreferrer" class="web-card" aria-label="開啟 旅遊規劃 互動網頁作品">
+            <div class="web-card-media">
+              <div class="media-placeholder" aria-hidden="true">
+                <span class="media-placeholder-index">04 · 16:10 COVER</span>
+                <span class="media-placeholder-hint">assets/images/web-travel-02.jpg</span>
+              </div>
+              <img
+                src="assets/images/web-travel-02.jpg"
+                alt="旅遊規劃 主題旅遊企劃網頁預覽"
+                class="web-card-img"
+                loading="lazy"
+                onerror="this.style.opacity='0'"
+              >
+              <div class="card-overlay" aria-hidden="true">
+                <span class="card-pill">View Project ↗</span>
+              </div>
+            </div>
+
+            <div class="web-card-body">
+              <div class="project-meta">
+                <span>04</span>
+                <span>/</span>
+                <span>2026</span>
+              </div>
+              <h3 class="web-card-title">旅遊規劃</h3>
+              <p class="web-card-subtitle">主題旅遊企劃網頁 · 路線視覺化與跨裝置版面編排</p>
+
+              <div class="web-card-footer">
+                <div class="tag-list">
+                  <span class="project-tag">Web Design</span>
+                  <span class="project-tag">Visual Storytelling</span>
+                </div>
+                <span class="project-cta">View Project ↗</span>
+              </div>
+            </div>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-cta">目前開放接案中，歡迎來信討論專案需求與報價</p>
+    <div class="footer-contact-line">
+      聯絡方式 <a href="mailto:spad9111@gmail.com?subject=%E3%80%90%E5%B0%88%E6%A1%88%E5%90%88%E4%BD%9C%E8%A9%A2%E5%83%B9%E3%80%91%E7%B6%B2%E9%A0%81%E8%A8%AD%E8%A8%88%20%2F%20%E8%A6%96%E8%A6%BA%E6%8E%92%E7%89%88&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A8%8E%E8%AB%96%E5%B0%88%E6%A1%88%E5%90%88%E4%BD%9C%EF%BC%8C%E4%BB%A5%E4%B8%8B%E7%82%BA%E5%B0%88%E6%A1%88%E9%9C%80%E6%B1%82%E8%B3%87%E8%A8%8A%EF%BC%9A%0D%0A%0D%0A1.%20%E5%B0%88%E6%A1%88%E5%90%8D%E7%A8%B1%EF%BC%9A%0D%0A2.%20%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE%EF%BC%9A%0D%0A3.%20%E5%8F%83%E8%80%83%E9%A2%A8%E6%A0%BC%EF%BC%9A%0D%0A4.%20%E9%A0%90%E8%A8%88%E6%99%82%E7%A8%8B%EF%BC%9A%0D%0A5.%20%E9%A0%90%E7%AE%97%E7%AF%84%E5%9C%8D%EF%BC%9A%0D%0A6.%20%E5%85%B6%E4%BB%96%E8%A3%9C%E5%85%85%EF%BC%9A">spad9111@gmail.com</a>
+    </div>
+    <div class="footer-copyright">© 2026 郭佩綺 作品集。版權所有。</div>
+  </footer>
+
+  <script>
+    // 1. 深淺色模式切換（預設米色淺色模式，同步全站 localStorage）
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = themeToggle ? themeToggle.querySelector(".theme-icon") : null;
+    const savedTheme = localStorage.getItem("peggy-portfolio-theme-v3") || "light";
+
+    const setTheme = (theme) => {
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        if (themeIcon) themeIcon.textContent = "🌙";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        if (themeIcon) themeIcon.textContent = "☀️";
+      }
+      localStorage.setItem("peggy-portfolio-theme-v2", theme);
+    };
+
+    setTheme(savedTheme);
+
+    if (themeToggle) {
+      themeToggle.addEventListener("click", () => {
+        const currentTheme = document.documentElement.getAttribute("data-theme");
+        const nextTheme = currentTheme === "dark" ? "light" : "dark";
+        setTheme(nextTheme);
+        localStorage.setItem("peggy-portfolio-theme-v3", nextTheme);
+      });
+    }
+
+    // 2. 滾動平滑進場
+    const initFadeIn = () => {
+      const elements = document.querySelectorAll(".fade-in");
+      if (!elements.length) return;
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        elements.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, {
+        rootMargin: "0px 0px -30px 0px",
+        threshold: 0.08
+      });
+
+      elements.forEach((el) => observer.observe(el));
+    };
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initFadeIn);
+    } else {
+      initFadeIn();
+    }
+  </script>
+</body>
+</html>

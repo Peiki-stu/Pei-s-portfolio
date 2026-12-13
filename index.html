@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW" data-theme="dark">
+<html lang="zh-TW">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -97,18 +97,15 @@
     }
 
     .header-left {
-      display: flex;
-      align-items: center;
-      flex: 1;
-      justify-content: flex-start;
+      display: none;
     }
 
     .header-center {
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex: 1;
-      text-align: center;
+      justify-content: flex-start;
+      flex: 0 0 auto;
+      text-align: left;
     }
 
     .header-right {
@@ -206,77 +203,47 @@
       box-shadow: 0 0 18px rgba(255, 255, 255, 0.22);
     }
 
-    /* 首頁自我介紹區塊 (左側形象照 + 右側介紹) */
+    /* 首頁自我介紹區塊（單欄置中極簡文字排版） */
     .hero-section {
-      padding: 85px 40px;
+      padding: 88px 40px 80px;
       border-bottom: 1px solid var(--line);
       max-width: 1320px;
       margin: 0 auto;
       width: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 68px;
-    }
-
-    .hero-avatar-wrap {
-      flex: 0 0 330px;
-      max-width: 330px;
-      position: relative;
-    }
-
-    .hero-avatar-inner {
-      position: relative;
-      transition: transform 0.45s var(--ease-spring), filter 0.4s ease;
-      filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.08));
-    }
-
-    [data-theme="dark"] .hero-avatar-inner {
-      filter: drop-shadow(0 20px 48px rgba(0, 0, 0, 0.55));
-    }
-
-    .hero-avatar-wrap:hover .hero-avatar-inner {
-      transform: translateY(-4px) scale(1.015);
-      filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.14));
-    }
-
-    [data-theme="dark"] .hero-avatar-wrap:hover .hero-avatar-inner {
-      filter: drop-shadow(0 26px 56px rgba(0, 0, 0, 0.75));
-    }
-
-    .hero-avatar-img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: contain;
-      user-select: none;
+      text-align: center;
     }
 
     .hero-content {
-      flex: 1;
-      min-width: 0;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
     }
 
     .hero-title {
       font-family: var(--font-title);
       font-size: 34px;
       font-weight: bold;
-      margin: 0 0 20px 0;
+      margin: 0 0 22px 0;
       letter-spacing: 2px;
     }
 
     .hero-description {
       font-size: 15px;
-      line-height: 1.85;
+      line-height: 1.9;
       color: var(--text);
       opacity: 0.92;
-      max-width: 780px;
-      margin-bottom: 28px;
+      max-width: 680px;
+      margin: 0 auto 30px;
       overflow-wrap: anywhere;
     }
 
     .hero-tags {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 12px;
     }
 
@@ -587,15 +554,9 @@
       }
       .hero-section {
         flex-direction: column;
-        align-items: flex-start;
-        gap: 32px;
-        padding: 50px 20px;
-      }
-      .hero-avatar-wrap {
-        flex: none;
-        max-width: 240px;
-        width: 100%;
-        margin: 0;
+        align-items: center;
+        text-align: center;
+        padding: 52px 20px 48px;
       }
       .hero-title {
         font-size: 28px;
@@ -632,12 +593,14 @@
 <body>
 
 <header>
-  <!-- 左側：下載履歷按鈕 -->
+  <!-- 左側：下載履歷按鈕（暫時隱藏） -->
+  <!--
   <div class="header-left">
     <a href="assets/2026%E9%83%AD%E4%BD%A9%E7%B6%BACV.pdf" download="2026郭佩綺CV.pdf" target="_blank" rel="noopener noreferrer" class="btn-resume" title="下載 2026郭佩綺CV.pdf">
       下載履歷
     </a>
   </div>
+  -->
 
   <!-- 中間：Logo 標題 -->
   <div class="header-center">
@@ -646,12 +609,12 @@
 
   <!-- 右側：分類選單與深淺色切換按鈕 -->
   <nav class="header-right">
-    <a href="stranger.html">網頁美編</a>
+    <a href="web-design.html">網頁設計</a>
     <a href="animal-teeth.html">專題製作</a>
     <a href="graphic-design.html">平面設計</a>
     <a href="video.html">影片剪輯</a>
     <button id="theme-toggle" class="theme-btn" aria-label="切換色彩模式" title="切換色彩模式">
-      <span class="theme-icon">🌙</span>
+      <span class="theme-icon">☀️</span>
     </button>
     <a href="mailto:spad9111@gmail.com?subject=%E3%80%90%E5%B0%88%E6%A1%88%E5%90%88%E4%BD%9C%E8%A9%A2%E5%83%B9%E3%80%91%E7%B6%B2%E9%A0%81%E8%A8%AD%E8%A8%88%20%2F%20%E8%A6%96%E8%A6%BA%E6%8E%92%E7%89%88&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A8%8E%E8%AB%96%E5%B0%88%E6%A1%88%E5%90%88%E4%BD%9C%EF%BC%8C%E4%BB%A5%E4%B8%8B%E7%82%BA%E5%B0%88%E6%A1%88%E9%9C%80%E6%B1%82%E8%B3%87%E8%A8%8A%EF%BC%9A%0D%0A%0D%0A1.%20%E5%B0%88%E6%A1%88%E5%90%8D%E7%A8%B1%EF%BC%9A%0D%0A2.%20%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE%EF%BC%9A%0D%0A3.%20%E5%8F%83%E8%80%83%E9%A2%A8%E6%A0%BC%EF%BC%9A%0D%0A4.%20%E9%A0%90%E8%A8%88%E6%99%82%E7%A8%8B%EF%BC%9A%0D%0A5.%20%E9%A0%90%E7%AE%97%E7%AF%84%E5%9C%8D%EF%BC%9A%0D%0A6.%20%E5%85%B6%E4%BB%96%E8%A3%9C%E5%85%85%EF%BC%9A" class="btn-contact" title="合作洽詢：歡迎來信討論需求與報價">
       合作洽詢
@@ -660,12 +623,14 @@
 </header>
 
 <section class="hero-section fade-in">
-  <!-- 左側：個人形象照片 (緊鄰文字左側) -->
+  <!-- 個人形象照片（暫時隱藏） -->
+  <!--
   <div class="hero-avatar-wrap">
     <div class="hero-avatar-inner">
       <img src="assets/PeiPhoto.png" alt="郭佩綺 Peggy Kuo" class="hero-avatar-img" width="330" height="313" fetchpriority="high">
     </div>
   </div>
+  -->
 
   <!-- 右側：自我介紹文字 -->
   <div class="hero-content">
@@ -845,11 +810,11 @@
 </footer>
 
 <script>
-  // 1. 主題色彩切換邏輯（預設深色模式）
+  // 1. 主題色彩切換邏輯（預設米色淺色模式）
   const themeToggle = document.getElementById("theme-toggle");
   const themeIcon = themeToggle ? themeToggle.querySelector(".theme-icon") : null;
 
-  const savedTheme = localStorage.getItem("peggy-portfolio-theme-v2") || "dark";
+  const savedTheme = localStorage.getItem("peggy-portfolio-theme-v3") || "light";
 
   const setTheme = (theme) => {
     if (theme === "dark") {
@@ -859,6 +824,7 @@
       document.documentElement.removeAttribute("data-theme");
       if (themeIcon) themeIcon.textContent = "☀️";
     }
+    localStorage.setItem("peggy-portfolio-theme-v2", theme);
   };
 
   setTheme(savedTheme);
@@ -868,7 +834,7 @@
       const currentTheme = document.documentElement.getAttribute("data-theme");
       const nextTheme = currentTheme === "dark" ? "light" : "dark";
       setTheme(nextTheme);
-      localStorage.setItem("peggy-portfolio-theme-v2", nextTheme);
+      localStorage.setItem("peggy-portfolio-theme-v3", nextTheme);
     });
   }
 
