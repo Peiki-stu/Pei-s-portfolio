@@ -277,9 +277,9 @@
 
     .video-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 3rem;
-      align-items: start;
+      align-items: stretch;
     }
 
     /* 影片卡片 */
@@ -706,7 +706,7 @@
         <button id="theme-toggle" class="theme-btn" aria-label="切換色彩模式" title="切換色彩模式">
           <span class="theme-icon">☀️</span>
         </button>
-        <a href="mailto:spad9111@gmail.com?subject=%E3%80%90%E5%B0%88%E6%A1%88%E5%90%88%E4%BD%9C%E8%A9%A2%E5%83%B9%E3%80%91%E7%B6%B2%E9%A0%81%E8%A8%AD%E8%A8%88%20%2F%20%E8%A6%96%E8%A6%BA%E6%8E%92%E7%89%88&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A8%8E%E8%AB%96%E5%B0%88%E6%A1%88%E5%90%88%E4%BD%9C%EF%BC%8C%E4%BB%A5%E4%B8%8B%E7%82%BA%E5%B0%88%E6%A1%88%E9%9C%80%E6%B1%82%E8%B3%87%E8%A8%8A%EF%BC%9A%0D%0A%0D%0A1.%20%E5%B0%88%E6%A1%88%E5%90%8D%E7%A8%B1%EF%BC%9A%0D%0A2.%20%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE%EF%BC%9A%0D%0A3.%20%E5%8F%83%E8%80%83%E9%A2%A8%E6%A0%BC%EF%BC%9A%0D%0A4.%20%E9%A0%90%E8%A8%88%E6%99%82%E7%A8%8B%EF%BC%9A%0D%0A5.%20%E9%A0%90%E7%AE%97%E7%AF%84%E5%9C%8D%EF%BC%9A%0D%0A6.%20%E5%85%B6%E4%BB%96%E8%A3%9C%E5%85%85%EF%BC%9A" class="btn-contact" title="合作洽詢：歡迎來信討論需求與報價">合作洽詢</a>
+        <a href="mailto:spad9111@gmail.com?subject=%E5%90%88%E4%BD%9C%E4%BF%A1&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%B4%BD%E8%A9%A2%E8%A8%AD%E8%A8%88%E5%90%88%E4%BD%9C%EF%BC%8C%E4%BB%A5%E4%B8%8B%E7%82%BA%E5%88%9D%E6%AD%A5%E8%B3%87%E8%A8%8A%EF%BC%9A%0D%0A%0D%0A%E3%83%BB%E7%A8%B1%E5%91%BC%EF%BC%8F%E5%96%AE%E4%BD%8D%EF%BC%9A%0D%0A%E3%83%BB%E8%81%AF%E7%B5%A1%E6%96%B9%E5%BC%8F%EF%BC%88Email%EF%BC%8FLINE%EF%BC%89%EF%BC%9A%0D%0A%E3%83%BB%E5%90%88%E4%BD%9C%E9%A1%9E%E5%9E%8B%EF%BC%88%E5%A6%82%EF%BC%9A%E9%9B%BB%E5%95%86%E6%B4%BB%E5%8B%95%E5%9C%96%E3%80%81%E7%B0%A1%E5%A0%B1%EF%BC%8F%E6%9B%B8%E7%B1%8D%E6%8E%92%E7%89%88%E3%80%81%E5%8C%85%E8%A3%9D%E3%80%81%E6%B5%B7%E5%A0%B1%E3%80%81%E5%BD%B1%E7%89%87%E5%89%AA%E8%BC%AF%E7%AD%89%EF%BC%89%EF%BC%9A%0D%0A%E3%83%BB%E5%B0%88%E6%A1%88%E5%85%A7%E5%AE%B9%E7%B0%A1%E8%BF%B0%EF%BC%9A%0D%0A%E3%83%BB%E9%A0%90%E8%A8%88%E6%99%82%E7%A8%8B%EF%BC%9A%0D%0A%E3%83%BB%E9%A0%90%E7%AE%97%E7%AF%84%E5%9C%8D%EF%BC%9A%0D%0A%E3%83%BB%E5%8F%83%E8%80%83%E9%A2%A8%E6%A0%BC%E6%88%96%E9%80%A3%E7%B5%90%EF%BC%88%E9%81%B8%E5%A1%AB%EF%BC%89%EF%BC%9A%0D%0A%0D%0A%E6%9C%9F%E5%BE%85%E6%82%A8%E7%9A%84%E5%9B%9E%E8%A6%86%EF%BC%8C%E8%AC%9D%E8%AC%9D%EF%BC%81" class="btn-contact" title="合作洽詢：歡迎來信討論需求與報價">合作洽詢</a>
       </div>
     </nav>
   </header>
@@ -718,12 +718,12 @@
       <p class="hero-eyebrow">MOTION & VIDEO EDITING</p>
       <h1 class="hero-title">影片剪輯</h1>
       <p class="hero-description">
-        專注於動態影像與資訊視覺敘事，涵蓋農業知識普及動畫短片與現場音樂活動紀錄。<br>
-        擅長將複雜訊息拆解轉化為生動畫面，結合分鏡腳本企劃、視覺設計與後製剪輯。
+        動態影像與資訊視覺敘事，涵蓋農業知識動畫與暖心短片。<br>
+        結合分鏡腳本企劃、視覺設計與後製剪輯，將複雜訊息轉化為清晰流暢的畫面。
       </p>
       <div class="hero-tags">
         <span class="tag">#知識動畫</span>
-        <span class="tag">#音樂活動紀錄</span>
+        <span class="tag">#暖心短片</span>
       </div>
     </section>
 
@@ -746,59 +746,31 @@
             <h2 class="card-title">國民水果「芭樂」特輯</h2>
             <div class="card-subtitle">農業知識科普動畫 · 農業知識入口網官方收錄</div>
             <p class="card-desc">
-              以家鄉高雄阿蓮的芭樂果園記憶為發想，將國民水果的生長環境、營養指標與特調飲品，轉譯為生動流暢的動態科普動畫短片。
+              以高雄阿蓮的芭樂果園為靈感，將生長環境、營養指標與特調飲品，轉譯為生動流暢的科普動畫短片。
             </p>
-            <ul class="card-meta-list">
-              <li class="card-meta-item">
-                <strong>負責項目</strong>
-                <span>企劃腳本 · 角色場景繪製 · 分鏡設計 · 動畫剪輯</span>
-              </li>
-              <li class="card-meta-item">
-                <strong>核心結構</strong>
-                <span>芭樂小百科 · 芭樂大家族品種 · 芭樂好食在飲品特調</span>
-              </li>
-              <li class="card-meta-item">
-                <strong>收錄單位</strong>
-                <span>農業知識入口網（農業部主題館）</span>
-              </li>
-            </ul>
             <div class="card-action">
-              <span>點擊開啟劇場播放器 ↗</span>
+              <span>點擊觀看影片 ↗</span>
             </div>
           </div>
         </article>
 
-        <!-- 作品 2：音樂與日常動態紀錄 -->
-        <article class="video-card" id="card-music" data-type="native" data-aspect="portrait" data-title="音樂與日常 · Live Reel" data-subtitle="現場音樂演出紀錄 · 動態影像剪輯" data-src="assets/video/music-daily.mp4">
-          <div class="thumb-wrapper thumb-portrait">
-            <span class="card-badge">直式 9:16 · 動態紀錄</span>
-            <img src="assets/video/music-daily-cover.png" alt="音樂與日常 Live Reel" class="thumb-image" loading="lazy">
+        <!-- 作品 2：『讓世界更溫暖』2024年度心理健康月暖心短影片創意競賽 -->
+        <article class="video-card" id="card-warm-world" data-type="youtube" data-aspect="landscape" data-title="『讓世界更溫暖』" data-subtitle="2024 年度心理健康月暖心短影片創意競賽" data-src="https://www.youtube.com/embed/JONb8oRW5SI" data-yt-url="https://youtu.be/JONb8oRW5SI">
+          <div class="thumb-wrapper thumb-landscape">
+            <span class="card-badge">橫式 16:9 · YouTube 作品</span>
+            <img src="assets/video/warm-world-cover.jpg" alt="『讓世界更溫暖』2024年度心理健康月暖心短影片創意競賽" class="thumb-image" loading="lazy">
             <div class="play-badge" aria-hidden="true">
               <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
             </div>
           </div>
           <div class="card-content">
-            <h2 class="card-title">音樂與日常 · Live Reel</h2>
-            <div class="card-subtitle">現場音樂演出紀錄 · 動態影像剪輯</div>
+            <h2 class="card-title">『讓世界更溫暖』</h2>
+            <div class="card-subtitle">2024 年度心理健康月暖心短影片創意競賽</div>
             <p class="card-desc">
-              以底片膠卷顆粒質感與舞台強烈光影為視覺基底，捕捉現場演出情緒張力與日常光影感知。
+              2024 年度高雄市衛生局心理健康月「搭起同理橋梁」競賽作品。
             </p>
-            <ul class="card-meta-list">
-              <li class="card-meta-item">
-                <strong>負責項目</strong>
-                <span>現場動態捕捉 · 影像剪輯 · 復古膠卷調色 · 字幕動效</span>
-              </li>
-              <li class="card-meta-item">
-                <strong>視覺特色</strong>
-                <span>底片邊框 · 快慢剪輯切換 · 沉浸氛圍感</span>
-              </li>
-              <li class="card-meta-item">
-                <strong>規格格式</strong>
-                <span>1080×1920 (9:16) 直式影像</span>
-              </li>
-            </ul>
             <div class="card-action">
-              <span>點擊以直式畫框播放 ↗</span>
+              <span>點擊觀看影片 ↗</span>
             </div>
           </div>
         </article>
@@ -850,7 +822,7 @@
   <footer>
     <p class="footer-cta">目前開放接案中，歡迎來信討論專案需求與報價</p>
     <div class="footer-contact-line">
-      聯絡方式 <a href="mailto:spad9111@gmail.com?subject=%E3%80%90%E5%B0%88%E6%A1%88%E5%90%88%E4%BD%9C%E8%A9%A2%E5%83%B9%E3%80%91%E7%B6%B2%E9%A0%81%E8%A8%AD%E8%A8%88%20%2F%20%E8%A6%96%E8%A6%BA%E6%8E%92%E7%89%88&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E8%A8%8E%E8%AB%96%E5%B0%88%E6%A1%88%E5%90%88%E4%BD%9C%EF%BC%8C%E4%BB%A5%E4%B8%8B%E7%82%BA%E5%B0%88%E6%A1%88%E9%9C%80%E6%B1%82%E8%B3%87%E8%A8%8A%EF%BC%9A%0D%0A%0D%0A1.%20%E5%B0%88%E6%A1%88%E5%90%8D%E7%A8%B1%EF%BC%9A%0D%0A2.%20%E6%9C%8D%E5%8B%99%E9%A0%85%E7%9B%AE%EF%BC%9A%0D%0A3.%20%E5%8F%83%E8%80%83%E9%A2%A8%E6%A0%BC%EF%BC%9A%0D%0A4.%20%E9%A0%90%E8%A8%88%E6%99%82%E7%A8%8B%EF%BC%9A%0D%0A5.%20%E9%A0%90%E7%AE%97%E7%AF%84%E5%9C%8D%EF%BC%9A%0D%0A6.%20%E5%85%B6%E4%BB%96%E8%A3%9C%E5%85%85%EF%BC%9A">spad9111@gmail.com</a>
+      聯絡方式 <a href="mailto:spad9111@gmail.com?subject=%E5%90%88%E4%BD%9C%E4%BF%A1&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%B4%BD%E8%A9%A2%E8%A8%AD%E8%A8%88%E5%90%88%E4%BD%9C%EF%BC%8C%E4%BB%A5%E4%B8%8B%E7%82%BA%E5%88%9D%E6%AD%A5%E8%B3%87%E8%A8%8A%EF%BC%9A%0D%0A%0D%0A%E3%83%BB%E7%A8%B1%E5%91%BC%EF%BC%8F%E5%96%AE%E4%BD%8D%EF%BC%9A%0D%0A%E3%83%BB%E8%81%AF%E7%B5%A1%E6%96%B9%E5%BC%8F%EF%BC%88Email%EF%BC%8FLINE%EF%BC%89%EF%BC%9A%0D%0A%E3%83%BB%E5%90%88%E4%BD%9C%E9%A1%9E%E5%9E%8B%EF%BC%88%E5%A6%82%EF%BC%9A%E9%9B%BB%E5%95%86%E6%B4%BB%E5%8B%95%E5%9C%96%E3%80%81%E7%B0%A1%E5%A0%B1%EF%BC%8F%E6%9B%B8%E7%B1%8D%E6%8E%92%E7%89%88%E3%80%81%E5%8C%85%E8%A3%9D%E3%80%81%E6%B5%B7%E5%A0%B1%E3%80%81%E5%BD%B1%E7%89%87%E5%89%AA%E8%BC%AF%E7%AD%89%EF%BC%89%EF%BC%9A%0D%0A%E3%83%BB%E5%B0%88%E6%A1%88%E5%85%A7%E5%AE%B9%E7%B0%A1%E8%BF%B0%EF%BC%9A%0D%0A%E3%83%BB%E9%A0%90%E8%A8%88%E6%99%82%E7%A8%8B%EF%BC%9A%0D%0A%E3%83%BB%E9%A0%90%E7%AE%97%E7%AF%84%E5%9C%8D%EF%BC%9A%0D%0A%E3%83%BB%E5%8F%83%E8%80%83%E9%A2%A8%E6%A0%BC%E6%88%96%E9%80%A3%E7%B5%90%EF%BC%88%E9%81%B8%E5%A1%AB%EF%BC%89%EF%BC%9A%0D%0A%0D%0A%E6%9C%9F%E5%BE%85%E6%82%A8%E7%9A%84%E5%9B%9E%E8%A6%86%EF%BC%8C%E8%AC%9D%E8%AC%9D%EF%BC%81">spad9111@gmail.com</a>
     </div>
     <div class="footer-copyright">© 2026 郭佩綺 作品集。版權所有。</div>
   </footer>
