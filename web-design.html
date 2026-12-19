@@ -6,34 +6,38 @@
   <title>網頁設計 — 郭佩綺 作品集</title>
   <link rel="icon" href="/favicon.ico" />
   <meta name="description" content="網頁設計與數位介面作品：商業電商平台「陌生益所」與自主企劃旅遊互動網頁。">
+  <link rel="canonical" href="https://pei-portfolio.netlify.app/web-design.html">
 
   <!-- Open Graph / 社群分享預覽 -->
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://pei-portfolio.netlify.app/web-design.html">
   <meta property="og:title" content="網頁設計 — 郭佩綺 作品集">
   <meta property="og:description" content="網頁設計與數位介面作品：商業電商平台「陌生益所」與自主企劃旅遊互動網頁。">
-  <meta property="og:image" content="https://raw.githubusercontent.com/Peiki-stu/Pei-s-portfolio/main/assets/og-cover.png">
+  <meta property="og:image" content="https://pei-portfolio.netlify.app/assets/og-cover.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/Peiki-stu/Pei-s-portfolio/main/assets/og-cover.png">
+  <meta name="twitter:image" content="https://pei-portfolio.netlify.app/assets/og-cover.png">
 
   <!-- 字型 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@400;700&family=Space+Mono:wght@400;700&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@400;700&family=Space+Mono:wght@400;700&display=swap"></noscript>
 
   <style>
     :root {
       --bg: #fdfbf4;
       --text: #2b2725;
-      --text-muted: #6b635e;
-      --accent: #967155;
+      --text-muted: #5f5752;
+      --accent: #825f45;
       --line: rgba(150, 113, 85, 0.18);
       --card-bg: rgba(150, 113, 85, 0.035);
       --placeholder-bg: rgba(150, 113, 85, 0.06);
       --tag-bg: rgba(150, 113, 85, 0.08);
-      --font-title: "Noto Serif TC", serif;
-      --font-body: "Noto Sans TC", sans-serif;
+      --font-title: "Noto Serif TC", "Songti TC", Georgia, serif;
+      --font-body: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
       --font-mono: "Space Mono", monospace;
       --max-width: 1240px;
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -115,7 +119,7 @@
     .logo {
       font-family: var(--font-title);
       font-size: 1.1rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 2px;
       color: var(--text);
       white-space: nowrap;
@@ -144,7 +148,7 @@
     .nav-link:hover,
     .nav-link.active {
       color: var(--text);
-      font-weight: 500;
+      font-weight: 700;
     }
 
     .nav-link.active::after {
@@ -179,7 +183,7 @@
       gap: 6px;
       font-family: var(--font-title);
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 700;
       letter-spacing: 1px;
       padding: 6px 16px;
       border-radius: 20px;
@@ -231,7 +235,7 @@
     .hero-title {
       font-family: var(--font-title);
       font-size: clamp(2rem, 4.2vw, 2.75rem);
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 2px;
       line-height: 1.3;
       margin-bottom: 1rem;
@@ -539,7 +543,6 @@
       font-family: var(--font-mono);
       font-size: 0.7rem;
       letter-spacing: 0.5px;
-      opacity: 0.72;
       word-break: break-all;
     }
 
@@ -567,7 +570,7 @@
     .web-card-title {
       font-family: var(--font-title);
       font-size: 1.28rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 0.8px;
       line-height: 1.4;
       color: var(--text);
@@ -627,7 +630,7 @@
     .footer-cta {
       font-family: var(--font-title);
       font-size: 15px;
-      font-weight: 500;
+      font-weight: 700;
       color: var(--text);
       letter-spacing: 1px;
       margin-bottom: 10px;
@@ -650,7 +653,6 @@
 
     .footer-copyright {
       font-size: 13px;
-      opacity: 0.8;
     }
 
     /* 平板版：2 欄 */
@@ -781,20 +783,20 @@
             <div class="web-card-media web-card-media--collage">
               <div class="commercial-collage">
                 <div class="collage-main">
-                  <img src="assets/course-activity.png" alt="陌生益所 課程活動主視覺設計" loading="eager">
+                  <img src="assets/course-activity.webp" alt="陌生益所 課程活動主視覺設計" width="1092" height="1314" decoding="async">
                 </div>
                 <div class="collage-tiles">
                   <div class="collage-tile">
-                    <img src="assets/poster-0501.jpg" alt="陌生益所 活動海報 0501" loading="eager">
+                    <img src="assets/poster-0501.webp" alt="陌生益所 活動海報 0501" width="1050" height="1050" decoding="async">
                   </div>
                   <div class="collage-tile">
-                    <img src="assets/poster-0502.jpg" alt="陌生益所 活動海報 0502" loading="eager">
+                    <img src="assets/poster-0502.webp" alt="陌生益所 活動海報 0502" width="1050" height="1050" decoding="async">
                   </div>
                   <div class="collage-tile">
-                    <img src="assets/poster-0503.jpg" alt="陌生益所 活動海報 0503" loading="eager">
+                    <img src="assets/poster-0503.webp" alt="陌生益所 活動海報 0503" width="1050" height="1050" decoding="async">
                   </div>
                   <div class="collage-tile">
-                    <img src="assets/poster-0605.jpg" alt="陌生益所 活動海報 0605" loading="eager">
+                    <img src="assets/poster-0605.webp" alt="陌生益所 活動海報 0605" width="1050" height="1050" decoding="async">
                   </div>
                 </div>
               </div>
@@ -829,10 +831,13 @@
           <a href="stranger.html" class="web-card" aria-label="查看 陌生益所 品牌網頁設計完整內容">
             <div class="web-card-media">
               <img
-                src="assets/web-mockup.jpg"
+                src="assets/web-mockup.webp"
                 alt="陌生益所 品牌網頁設計"
                 class="web-card-img web-card-img--top"
-                loading="eager"
+                width="1200"
+                height="2656"
+                loading="lazy"
+                decoding="async"
               >
               <div class="card-overlay" aria-hidden="true">
                 <span class="card-pill">View Project ↗</span>
@@ -880,13 +885,16 @@
             <div class="web-card-media">
               <div class="media-placeholder" aria-hidden="true">
                 <span class="media-placeholder-index">02 · 16:10 COVER</span>
-                <span class="media-placeholder-hint">assets/images/web-okinawa-zine.jpg</span>
+                <span class="media-placeholder-hint">assets/images/web-okinawa-zine.webp</span>
               </div>
               <img
-                src="assets/images/web-okinawa-zine.jpg"
+                src="assets/images/web-okinawa-zine.webp"
                 alt="沖繩旅遊電子小誌 網頁設計預覽"
                 class="web-card-img"
+                width="1200"
+                height="750"
                 loading="lazy"
+                decoding="async"
                 onerror="this.style.opacity='0'"
               >
               <div class="card-overlay" aria-hidden="true">
@@ -900,7 +908,7 @@
                 <span>/</span>
                 <span>2026</span>
               </div>
-              <h3 class="web-card-title">沖繩旅遊電子小誌</h3>
+              <h2 class="web-card-title">沖繩旅遊電子小誌</h2>
               <p class="web-card-subtitle">數位編輯排版 · 響應式網頁切版與沉浸式閱讀動線設計</p>
 
               <div class="web-card-footer">
@@ -921,13 +929,16 @@
             <div class="web-card-media">
               <div class="media-placeholder" aria-hidden="true">
                 <span class="media-placeholder-index">03 · 16:10 COVER</span>
-                <span class="media-placeholder-hint">assets/images/web-travel-01.jpg</span>
+                <span class="media-placeholder-hint">assets/images/web-travel-01.webp</span>
               </div>
               <img
-                src="assets/images/web-travel-01.jpg"
+                src="assets/images/web-travel-01.webp"
                 alt="旅遊規劃 行動端旅遊規劃網頁預覽"
                 class="web-card-img"
+                width="1200"
+                height="750"
                 loading="lazy"
+                decoding="async"
                 onerror="this.style.opacity='0'"
               >
               <div class="card-overlay" aria-hidden="true">
@@ -941,7 +952,7 @@
                 <span>/</span>
                 <span>2026</span>
               </div>
-              <h3 class="web-card-title">旅遊規劃</h3>
+              <h2 class="web-card-title">旅遊規劃</h2>
               <p class="web-card-subtitle">行動端旅遊規劃網頁 · 行程資訊架構與隨身查詢介面</p>
 
               <div class="web-card-footer">
@@ -961,13 +972,16 @@
             <div class="web-card-media">
               <div class="media-placeholder" aria-hidden="true">
                 <span class="media-placeholder-index">04 · 16:10 COVER</span>
-                <span class="media-placeholder-hint">assets/images/web-travel-02.jpg</span>
+                <span class="media-placeholder-hint">assets/images/web-travel-02.webp</span>
               </div>
               <img
-                src="assets/images/web-travel-02.jpg"
+                src="assets/images/web-travel-02.webp"
                 alt="旅遊規劃 主題旅遊企劃網頁預覽"
                 class="web-card-img"
+                width="1200"
+                height="750"
                 loading="lazy"
+                decoding="async"
                 onerror="this.style.opacity='0'"
               >
               <div class="card-overlay" aria-hidden="true">
@@ -981,7 +995,7 @@
                 <span>/</span>
                 <span>2026</span>
               </div>
-              <h3 class="web-card-title">旅遊規劃</h3>
+              <h2 class="web-card-title">旅遊規劃</h2>
               <p class="web-card-subtitle">主題旅遊企劃網頁 · 路線視覺化與跨裝置版面編排</p>
 
               <div class="web-card-footer">

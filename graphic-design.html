@@ -6,33 +6,37 @@
   <title>平面設計 — 郭佩綺 作品集</title>
   <link rel="icon" href="/favicon.ico" />
   <meta name="description" content="郭佩綺平面視覺與設計作品：包裝設計、字體造字與日常光影攝影。">
+  <link rel="canonical" href="https://pei-portfolio.netlify.app/graphic-design.html">
 
   <!-- Open Graph / 社群分享預覽 -->
   <meta property="og:type" content="article">
+  <meta property="og:url" content="https://pei-portfolio.netlify.app/graphic-design.html">
   <meta property="og:title" content="平面設計 — 郭佩綺 作品集">
   <meta property="og:description" content="郭佩綺平面視覺與設計作品：包裝設計、字體造字與日常光影攝影。">
-  <meta property="og:image" content="https://raw.githubusercontent.com/Peiki-stu/Pei-s-portfolio/main/assets/og-cover.png">
+  <meta property="og:image" content="https://pei-portfolio.netlify.app/assets/og-cover.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://raw.githubusercontent.com/Peiki-stu/Pei-s-portfolio/main/assets/og-cover.png">
+  <meta name="twitter:image" content="https://pei-portfolio.netlify.app/assets/og-cover.png">
 
   <!-- 字型：Space Mono 裝飾字型、Noto Serif TC 襯線字體、Noto Sans TC 無襯線字體 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@300;400;500;600&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+TC:wght@400;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"></noscript>
 
   <style>
     :root {
       --bg: #fdfbf4;
       --text: #2b2725;
-      --text-muted: #6b635e;
-      --accent: #967155;
+      --text-muted: #5f5752;
+      --accent: #825f45;
       --line: rgba(150, 113, 85, 0.18);
       --line-strong: rgba(43, 39, 37, 0.45);
       --card-bg: rgba(150, 113, 85, 0.035);
-      --font-title: "Noto Serif TC", serif;
-      --font-body: "Noto Sans TC", sans-serif;
+      --font-title: "Noto Serif TC", "Songti TC", Georgia, serif;
+      --font-body: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
       --font-mono: "Space Mono", monospace;
       --max-width: 1400px;
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -123,7 +127,7 @@
     .logo {
       font-family: var(--font-title);
       font-size: 1.05rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 2px;
       color: var(--text);
       transition: opacity 0.2s ease;
@@ -171,7 +175,7 @@
 
     .nav-link.active {
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     /* 色彩切換按鈕 */
@@ -201,7 +205,7 @@
       gap: 6px;
       font-family: var(--font-title);
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 700;
       letter-spacing: 1px;
       text-decoration: none;
       padding: 6px 16px;
@@ -242,7 +246,7 @@
     .page-title {
       font-family: var(--font-title);
       font-size: clamp(1.4rem, 2.5vw, 2rem);
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 3px;
       color: var(--text);
     }
@@ -260,7 +264,7 @@
 
     .tools-label {
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
     }
 
@@ -315,7 +319,6 @@
     .filter-btn .filter-en {
       font-family: var(--font-mono);
       font-size: 0.68rem;
-      opacity: 0.6;
       letter-spacing: 1px;
     }
 
@@ -325,7 +328,7 @@
 
     .filter-btn.active {
       color: var(--accent);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .filter-btn.active::after {
@@ -373,7 +376,7 @@
     .zine-title {
       font-family: var(--font-title);
       font-size: clamp(1.35rem, 2.3vw, 1.95rem);
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: 2px;
       color: var(--text);
     }
@@ -505,7 +508,7 @@
       font-size: 0.82rem;
       color: var(--text-muted);
       letter-spacing: 1px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .deck-controls {
@@ -787,7 +790,7 @@
 
     .specs-val {
       color: var(--text);
-      font-weight: 500;
+      font-weight: 700;
     }
 
     /* 十字對齊準星 (Crosshairs) */
@@ -933,7 +936,7 @@
       background: var(--text);
       color: var(--bg);
       border-color: var(--text);
-      font-weight: 600;
+      font-weight: 700;
     }
 
     /* 縮小比例網格 */
@@ -1142,7 +1145,7 @@
     .footer-cta {
       font-family: var(--font-title);
       font-size: 0.95rem;
-      font-weight: 500;
+      font-weight: 700;
       color: var(--text);
       letter-spacing: 1px;
       margin-bottom: 0.6rem;
@@ -1153,7 +1156,7 @@
       color: var(--text-muted);
       margin-bottom: 0.35rem;
       letter-spacing: 1px;
-      font-weight: 300;
+      font-weight: 400;
     }
 
     .footer-contact a {
@@ -1169,7 +1172,6 @@
     .copyright-text {
       font-size: 0.75rem;
       color: var(--text-muted);
-      opacity: 0.7;
       letter-spacing: 1px;
     }
 
@@ -1284,7 +1286,7 @@
                 <!-- 四角標註與準星 -->
                 <div class="crosshair" style="top: 20px; left: 20px;"></div>
                 <div class="font-decor" style="position: absolute; top: 36px; left: 20px; font-size: 0.62rem; letter-spacing: 0.15em; color: var(--text-muted); pointer-events: none;">
-                  VER 1.0<br><span style="font-size: 0.55rem; opacity: 0.7;">SPECIMEN NO. 04</span>
+                  VER 1.0<br><span style="font-size: 0.55rem;">SPECIMEN NO. 04</span>
                 </div>
 
                 <div class="crosshair" style="top: 20px; right: 20px;"></div>
@@ -1302,20 +1304,20 @@
                   2026 DESIGN
                 </div>
 
-                <!-- 中央 3x4 文字矩陣 (12 件造字作品) -->
+                <!-- 中央 3x4 文字矩陣 (12 件造字作品：首屏第一組維持即時載入) -->
                 <div class="char-wrapper" id="type-text-layer">
-                  <img class="char type-char" src="assets/graphic/char-01-gong.png" alt="宮" loading="lazy">
-                  <img class="char type-char" src="assets/graphic/char-02-jin.png" alt="寖" loading="lazy">
-                  <img class="char type-char" src="assets/graphic/char-03-ju.png" alt="據" loading="lazy">
-                  <img class="char type-char" src="assets/graphic/char-04-lou.png" alt="樓" loading="lazy">
-                  <img class="char type-char" src="assets/graphic/char-05-dian.png" alt="殿" loading="lazy">
-                  <img class="char type-char" src="assets/graphic/char-06-fu.png" alt="浮" loading="lazy">
-                  <img class="char type-char" src="assets/graphic/char-07-hua.png" alt="滑" loading="lazy">
-                  <img class="char type-char" src="assets/graphic/char-08-pan.png" alt="盤" loading="lazy">
-                  <img class="char type-char" src="assets/graphic/char-09-fei.png" alt="飛" loading="lazy">
-                  <img class="char type-char" src="assets/graphic/char-10-jing.png" alt="驚" loading="lazy">
-                  <img class="char type-char" src="assets/graphic/char-11-yu.png" alt="鬱" loading="lazy">
-                  <img class="char type-char" src="assets/graphic/char-12-gui.png" alt="歸" loading="lazy">
+                  <img class="char type-char" src="assets/graphic/char-01-gong.png" alt="宮" width="599" height="636" decoding="async">
+                  <img class="char type-char" src="assets/graphic/char-02-jin.png" alt="寖" width="627" height="638" decoding="async">
+                  <img class="char type-char" src="assets/graphic/char-03-ju.png" alt="據" width="638" height="637" decoding="async">
+                  <img class="char type-char" src="assets/graphic/char-04-lou.png" alt="樓" width="622" height="636" decoding="async">
+                  <img class="char type-char" src="assets/graphic/char-05-dian.png" alt="殿" width="637" height="635" decoding="async">
+                  <img class="char type-char" src="assets/graphic/char-06-fu.png" alt="浮" width="625" height="636" decoding="async">
+                  <img class="char type-char" src="assets/graphic/char-07-hua.png" alt="滑" width="607" height="636" decoding="async">
+                  <img class="char type-char" src="assets/graphic/char-08-pan.png" alt="盤" width="636" height="630" decoding="async">
+                  <img class="char type-char" src="assets/graphic/char-09-fei.png" alt="飛" width="620" height="638" decoding="async">
+                  <img class="char type-char" src="assets/graphic/char-10-jing.png" alt="驚" width="638" height="636" decoding="async">
+                  <img class="char type-char" src="assets/graphic/char-11-yu.png" alt="鬱" width="634" height="636" decoding="async">
+                  <img class="char type-char" src="assets/graphic/char-12-gui.png" alt="歸" width="627" height="637" decoding="async">
                 </div>
 
               </div>
@@ -1340,7 +1342,7 @@
                   <span class="font-decor" style="font-size: 0.6rem; color: var(--text-muted);">SPECIFICATION</span>
                 </div>
                 <div class="type-record-img-box">
-                  <img src="assets/graphic/type-01.webp" alt="標準字形造字與筆畫規範" loading="lazy">
+                  <img src="assets/graphic/type-01.webp" alt="標準字形造字與筆畫規範" width="1600" height="1131" loading="lazy" decoding="async">
                 </div>
               </div>
 
@@ -1351,7 +1353,7 @@
                   <span class="font-decor" style="font-size: 0.6rem; color: var(--text-muted);">VECTOR LOGO</span>
                 </div>
                 <div class="type-record-img-box">
-                  <img src="assets/graphic/type-02.webp" alt="向量標準字定稿" loading="lazy">
+                  <img src="assets/graphic/type-02.webp" alt="向量標準字定稿" width="1170" height="853" loading="lazy" decoding="async">
                 </div>
               </div>
 
@@ -1362,7 +1364,7 @@
                   <span class="font-decor" style="font-size: 0.6rem; color: var(--text-muted);">SKELETON</span>
                 </div>
                 <div class="type-record-img-box">
-                  <img src="assets/graphic/type-03.webp" alt="字體骨架手繪草稿" loading="lazy">
+                  <img src="assets/graphic/type-03.webp" alt="字體骨架手繪草稿" width="1600" height="900" loading="lazy" decoding="async">
                 </div>
               </div>
 
@@ -1373,7 +1375,7 @@
                   <span class="font-decor" style="font-size: 0.6rem; color: var(--text-muted);">STROKE</span>
                 </div>
                 <div class="type-record-img-box">
-                  <img src="assets/graphic/type-04.webp" alt="筆劃造字細節手繪草稿" loading="lazy">
+                  <img src="assets/graphic/type-04.webp" alt="筆劃造字細節手繪草稿" width="1600" height="1589" loading="lazy" decoding="async">
                 </div>
               </div>
 
@@ -1427,7 +1429,7 @@
 
             <!-- 主畫面展示區 (4:3 比例，點擊可開啟燈箱) -->
             <div class="deck-screen-wrap zine-card" id="deck-frida-screen" data-title="芙烈達·卡蘿 視覺研究期中報告 (Slide 01 / 29)">
-              <img src="assets/graphic/presentation/frida/frida-01.webp" alt="芙烈達·卡蘿 視覺研究期中報告" id="deck-frida-img" class="deck-screen-img">
+              <img src="assets/graphic/presentation/frida/frida-01.webp" alt="芙烈達·卡蘿 視覺研究期中報告" id="deck-frida-img" class="deck-screen-img" width="1024" height="768" loading="lazy" decoding="async">
               <div class="deck-screen-overlay-hint">點擊放大檢視 ↗</div>
             </div>
 
@@ -1469,7 +1471,7 @@
             <!-- 左側：海報畫框展示 (支援點擊燈箱高解析放大) -->
             <div class="poster-art-column">
               <div class="poster-art-frame zine-card" data-title="數位拼貼海報《夏日切片》 (1413 × 2000 px)">
-                <img src="assets/graphic/poster/poster-surreal-collage.webp" alt="數位拼貼海報《夏日切片》" loading="lazy">
+                <img src="assets/graphic/poster/poster-surreal-collage.webp" alt="數位拼貼海報《夏日切片》" width="1200" height="1699" loading="lazy" decoding="async">
                 <div class="deck-screen-overlay-hint" style="opacity: 1;">點擊放大檢視 ↗</div>
               </div>
             </div>
@@ -1574,22 +1576,22 @@
           <div class="asym-grid-god">
             <!-- 1. 主視覺 (pkg-02) -->
             <div class="zine-card god-main reveal-on-scroll delay-1" data-title="祈福堂 · 五福發財糕 禮盒主視覺">
-              <img src="assets/graphic/pkg-02.webp" alt="祈福堂 · 五福發財糕 禮盒主視覺" loading="lazy">
+              <img src="assets/graphic/pkg-02.webp" alt="祈福堂 · 五福發財糕 禮盒主視覺" width="1200" height="988" loading="lazy" decoding="async">
             </div>
 
             <!-- 2. 刀模展開圖 (pkg-03) -->
             <div class="zine-card god-unfold reveal-on-scroll delay-2" data-title="祈福堂 · 包裝刀模與結構展開圖">
-              <img src="assets/graphic/pkg-03.webp" alt="祈福堂 · 包裝刀模與結構展開圖" loading="lazy">
+              <img src="assets/graphic/pkg-03.webp" alt="祈福堂 · 包裝刀模與結構展開圖" width="1515" height="1150" loading="lazy" decoding="async">
             </div>
 
             <!-- 3. 盒型打樣與草稿 (pkg-04) -->
             <div class="zine-card god-draft reveal-on-scroll delay-3" data-title="祈福堂 · 盒型打樣與手繪結構草稿">
-              <img src="assets/graphic/pkg-04.webp" alt="祈福堂 · 盒型打樣與手繪結構草稿" loading="lazy">
+              <img src="assets/graphic/pkg-04.webp" alt="祈福堂 · 盒型打樣與手繪結構草稿" width="1200" height="977" loading="lazy" decoding="async">
             </div>
 
             <!-- 4. 五行財神理念說明 (pkg-06) -->
             <div class="zine-card god-desc reveal-on-scroll delay-4" data-title="祈福堂 · 五行財神與發財糕設計說明">
-              <img src="assets/graphic/pkg-06.webp" alt="祈福堂 · 五行財神與發財糕設計說明" loading="lazy">
+              <img src="assets/graphic/pkg-06.webp" alt="祈福堂 · 五行財神與發財糕設計說明" width="1125" height="487" loading="lazy" decoding="async">
             </div>
           </div>
         </section>
@@ -1604,7 +1606,7 @@
 
           <div class="asym-grid-chicken">
             <div class="zine-card chicken-main reveal-on-scroll delay-1" data-title="雞樂園 · 品牌外盒封套與包裝視覺">
-              <img src="assets/graphic/pkg-05.webp" alt="雞樂園 · 品牌外盒封套與包裝視覺" loading="lazy">
+              <img src="assets/graphic/pkg-05.webp" alt="雞樂園 · 品牌外盒封套與包裝視覺" width="1600" height="872" loading="lazy" decoding="async">
             </div>
           </div>
         </section>
@@ -1619,7 +1621,7 @@
 
           <div class="asym-grid-perfume">
             <div class="zine-card perfume-main reveal-on-scroll delay-1" data-title="蝴蝶舞曲 · 香氛精裝禮盒包裝設計">
-              <img src="assets/graphic/pkg-01.webp" alt="蝴蝶舞曲 · 香氛精裝禮盒包裝設計" loading="lazy">
+              <img src="assets/graphic/pkg-01.webp" alt="蝴蝶舞曲 · 香氛精裝禮盒包裝設計" width="1333" height="1600" loading="lazy" decoding="async">
             </div>
           </div>
         </section>
@@ -1641,23 +1643,23 @@
 
           <div class="asym-grid-photo">
             <div class="zine-card photo-cell-1 reveal-on-scroll delay-1" data-title="街景光影隨筆">
-              <img src="assets/graphic/photo-01.webp" alt="街景光影隨筆" loading="lazy">
+              <img src="assets/graphic/photo-01.webp" alt="街景光影隨筆" width="1200" height="900" loading="lazy" decoding="async">
             </div>
 
             <div class="zine-card photo-cell-2 reveal-on-scroll delay-2" data-title="人文空間光影隨筆">
-              <img src="assets/graphic/photo-02.webp" alt="人文空間光影隨筆" loading="lazy">
+              <img src="assets/graphic/photo-02.webp" alt="人文空間光影隨筆" width="1600" height="1066" loading="lazy" decoding="async">
             </div>
 
             <div class="zine-card photo-cell-3 reveal-on-scroll delay-1" data-title="漫遊光影 · 靜物觀察">
-              <img src="assets/graphic/photo-03.webp" alt="漫遊光影 · 靜物觀察" loading="lazy">
+              <img src="assets/graphic/photo-03.webp" alt="漫遊光影 · 靜物觀察" width="1600" height="1066" loading="lazy" decoding="async">
             </div>
 
             <div class="zine-card photo-cell-4 reveal-on-scroll delay-2" data-title="城市幾何 · 建築光影">
-              <img src="assets/graphic/photo-04.webp" alt="城市幾何 · 建築光影" loading="lazy">
+              <img src="assets/graphic/photo-04.webp" alt="城市幾何 · 建築光影" width="1600" height="1067" loading="lazy" decoding="async">
             </div>
 
             <div class="zine-card photo-cell-5 reveal-on-scroll delay-3" data-title="漫遊光影隨筆">
-              <img src="assets/graphic/photo-05.webp" alt="漫遊光影隨筆" loading="lazy">
+              <img src="assets/graphic/photo-05.webp" alt="漫遊光影隨筆" width="1066" height="1600" loading="lazy" decoding="async">
             </div>
           </div>
         </section>
@@ -1666,21 +1668,21 @@
 
     </div>
 
-    <!-- 燈箱預覽 Modal -->
-    <div class="lightbox-modal" id="lightbox" aria-modal="true" role="dialog">
-      <button class="lightbox-close" id="lightbox-close" aria-label="關閉預覽">✕</button>
-      <img class="lightbox-img" id="lightbox-img" src="" alt="">
-      <p class="lightbox-caption" id="lightbox-title"></p>
-    </div>
-
-    <!-- 頁尾聯絡資訊與版權宣告 -->
-    <footer class="site-footer">
-      <p class="footer-cta">目前開放接案中，歡迎來信討論專案需求與報價</p>
-      <p class="footer-contact">聯絡方式 <a href="mailto:spad9111@gmail.com?subject=%E5%90%88%E4%BD%9C%E4%BF%A1&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%B4%BD%E8%A9%A2%E8%A8%AD%E8%A8%88%E5%90%88%E4%BD%9C%EF%BC%8C%E4%BB%A5%E4%B8%8B%E7%82%BA%E5%88%9D%E6%AD%A5%E8%B3%87%E8%A8%8A%EF%BC%9A%0D%0A%0D%0A%E3%83%BB%E7%A8%B1%E5%91%BC%EF%BC%8F%E5%96%AE%E4%BD%8D%EF%BC%9A%0D%0A%E3%83%BB%E8%81%AF%E7%B5%A1%E6%96%B9%E5%BC%8F%EF%BC%88Email%EF%BC%8FLINE%EF%BC%89%EF%BC%9A%0D%0A%E3%83%BB%E5%90%88%E4%BD%9C%E9%A1%9E%E5%9E%8B%EF%BC%88%E5%A6%82%EF%BC%9A%E9%9B%BB%E5%95%86%E6%B4%BB%E5%8B%95%E5%9C%96%E3%80%81%E7%B0%A1%E5%A0%B1%EF%BC%8F%E6%9B%B8%E7%B1%8D%E6%8E%92%E7%89%88%E3%80%81%E5%8C%85%E8%A3%9D%E3%80%81%E6%B5%B7%E5%A0%B1%E3%80%81%E5%BD%B1%E7%89%87%E5%89%AA%E8%BC%AF%E7%AD%89%EF%BC%89%EF%BC%9A%0D%0A%E3%83%BB%E5%B0%88%E6%A1%88%E5%85%A7%E5%AE%B9%E7%B0%A1%E8%BF%B0%EF%BC%9A%0D%0A%E3%83%BB%E9%A0%90%E8%A8%88%E6%99%82%E7%A8%8B%EF%BC%9A%0D%0A%E3%83%BB%E9%A0%90%E7%AE%97%E7%AF%84%E5%9C%8D%EF%BC%9A%0D%0A%E3%83%BB%E5%8F%83%E8%80%83%E9%A2%A8%E6%A0%BC%E6%88%96%E9%80%A3%E7%B5%90%EF%BC%88%E9%81%B8%E5%A1%AB%EF%BC%89%EF%BC%9A%0D%0A%0D%0A%E6%9C%9F%E5%BE%85%E6%82%A8%E7%9A%84%E5%9B%9E%E8%A6%86%EF%BC%8C%E8%AC%9D%E8%AC%9D%EF%BC%81">spad9111@gmail.com</a></p>
-      <p class="copyright-text">© 2026 郭佩綺 作品集。版權所有。</p>
-    </footer>
-
   </main>
+
+  <!-- 燈箱預覽 Modal -->
+  <div class="lightbox-modal" id="lightbox" aria-modal="true" role="dialog">
+    <button class="lightbox-close" id="lightbox-close" aria-label="關閉預覽">✕</button>
+    <img class="lightbox-img" id="lightbox-img" src="" alt="">
+    <p class="lightbox-caption" id="lightbox-title"></p>
+  </div>
+
+  <!-- 頁尾聯絡資訊與版權宣告 -->
+  <footer class="site-footer">
+    <p class="footer-cta">目前開放接案中，歡迎來信討論專案需求與報價</p>
+    <p class="footer-contact">聯絡方式 <a href="mailto:spad9111@gmail.com?subject=%E5%90%88%E4%BD%9C%E4%BF%A1&amp;body=%E6%82%A8%E5%A5%BD%EF%BC%8C%E6%88%91%E6%83%B3%E6%B4%BD%E8%A9%A2%E8%A8%AD%E8%A8%88%E5%90%88%E4%BD%9C%EF%BC%8C%E4%BB%A5%E4%B8%8B%E7%82%BA%E5%88%9D%E6%AD%A5%E8%B3%87%E8%A8%8A%EF%BC%9A%0D%0A%0D%0A%E3%83%BB%E7%A8%B1%E5%91%BC%EF%BC%8F%E5%96%AE%E4%BD%8D%EF%BC%9A%0D%0A%E3%83%BB%E8%81%AF%E7%B5%A1%E6%96%B9%E5%BC%8F%EF%BC%88Email%EF%BC%8FLINE%EF%BC%89%EF%BC%9A%0D%0A%E3%83%BB%E5%90%88%E4%BD%9C%E9%A1%9E%E5%9E%8B%EF%BC%88%E5%A6%82%EF%BC%9A%E9%9B%BB%E5%95%86%E6%B4%BB%E5%8B%95%E5%9C%96%E3%80%81%E7%B0%A1%E5%A0%B1%EF%BC%8F%E6%9B%B8%E7%B1%8D%E6%8E%92%E7%89%88%E3%80%81%E5%8C%85%E8%A3%9D%E3%80%81%E6%B5%B7%E5%A0%B1%E3%80%81%E5%BD%B1%E7%89%87%E5%89%AA%E8%BC%AF%E7%AD%89%EF%BC%89%EF%BC%9A%0D%0A%E3%83%BB%E5%B0%88%E6%A1%88%E5%85%A7%E5%AE%B9%E7%B0%A1%E8%BF%B0%EF%BC%9A%0D%0A%E3%83%BB%E9%A0%90%E8%A8%88%E6%99%82%E7%A8%8B%EF%BC%9A%0D%0A%E3%83%BB%E9%A0%90%E7%AE%97%E7%AF%84%E5%9C%8D%EF%BC%9A%0D%0A%E3%83%BB%E5%8F%83%E8%80%83%E9%A2%A8%E6%A0%BC%E6%88%96%E9%80%A3%E7%B5%90%EF%BC%88%E9%81%B8%E5%A1%AB%EF%BC%89%EF%BC%9A%0D%0A%0D%0A%E6%9C%9F%E5%BE%85%E6%82%A8%E7%9A%84%E5%9B%9E%E8%A6%86%EF%BC%8C%E8%AC%9D%E8%AC%9D%EF%BC%81">spad9111@gmail.com</a></p>
+    <p class="copyright-text">© 2026 郭佩綺 作品集。版權所有。</p>
+  </footer>
 
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -1926,7 +1928,7 @@
           thumbBtn.dataset.idx = i;
           thumbBtn.setAttribute('aria-label', `跳至第 ${i} 頁`);
           thumbBtn.innerHTML = `
-            <img src="${conf.basePath}${numStr}.webp" alt="Slide ${numStr}" loading="lazy">
+            <img src="${conf.basePath}${numStr}.webp" alt="Slide ${numStr}" width="1024" height="768" loading="lazy" decoding="async">
             <span class="thumb-num">${numStr}</span>
           `;
           thumbBtn.addEventListener('click', () => {

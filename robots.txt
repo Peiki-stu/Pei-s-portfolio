@@ -2,3 +2,5 @@ User-agent: *
 Disallow: /*.pdf$
 Disallow: /assets/*.pdf
 Disallow: /assets/graphic/presentation/raw_sources/
+
+Sitemap: https://pei-portfolio.netlify.app/sitemap.xml
