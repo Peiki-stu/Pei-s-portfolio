@@ -482,6 +482,15 @@
       background: #FBF9F3;
     }
 
+    /* 雞樂園 × 蝴蝶舞曲：2fr:1fr 不對稱雙欄，純留白區隔 */
+    .pkg-duo { display: grid; grid-template-columns: 2fr 1fr; column-gap: 56px; align-items: start; }
+    .pkg-duo .zine-project-header { border-bottom: 0; padding-bottom: 0; margin-bottom: 16px; }
+    .pkg-duo .zine-card img { width: 100%; height: auto; display: block; }
+    .pkg-duo-thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    @media (max-width: 900px) {
+      .pkg-duo { grid-template-columns: 1fr; row-gap: 56px; }
+    }
+
     /* =========================================================
        字體設計作品排版 (3x4 跑馬燈視差畫框 + 縮小比例作品紀錄)
        ========================================================= */
@@ -1728,44 +1737,27 @@
           </div>
         </section>
 
-        <!-- 專案 03：SWEET CHICKEN PARADISE · 雞樂園 -->
-        <section class="zine-project-unit reveal-on-scroll">
-          <div class="zine-project-header">
-            <div class="zine-meta">
-              <h2 class="zine-title">SWEET CHICKEN PARADISE · 雞樂園</h2>
+        <!-- 專案 03＋04：雞樂園（2）× 蝴蝶舞曲（1）不對稱雙欄 -->
+        <section class="zine-project-unit pkg-duo reveal-on-scroll">
+          <div class="pkg-duo-col pkg-duo-chicken">
+            <div class="zine-project-header"><div class="zine-meta"><h2 class="zine-title">雞樂園</h2></div></div>
+            <div class="zine-card pkg-duo-main reveal-on-scroll delay-1" data-title="雞樂園（立體包裝陳列正面主視覺）">
+                <img src="assets/graphic/pkg-chicken-01-main.webp" alt="雞樂園（立體包裝陳列正面主視覺）" width="1248" height="795" loading="lazy" decoding="async">
+              </div>
+            <div class="pkg-duo-thumbs">
+              <div class="zine-card reveal-on-scroll delay-2" data-title="雞樂園 · 販賣部包裝刀模展開與票券周邊設計">
+                <img src="assets/graphic/pkg-chicken-02-diecut.webp" alt="雞樂園 · 販賣部包裝刀模展開與票券周邊設計" width="1600" height="1120" loading="lazy" decoding="async">
+              </div>
+              <div class="zine-card reveal-on-scroll delay-3" data-title="雞樂園 · 主視覺插畫與摩天輪背板設計">
+                <img src="assets/graphic/pkg-chicken-03-backdrop.webp" alt="雞樂園 · 主視覺插畫與摩天輪背板設計" width="1600" height="1120" loading="lazy" decoding="async">
+              </div>
             </div>
           </div>
-
-          <div class="asym-grid-chicken">
-            <!-- 上排滿版：雞樂園正面平視棚拍主視覺 -->
-            <div class="zine-card chicken-main reveal-on-scroll delay-1" data-title="SWEET CHICKEN PARADISE · 雞樂園（立體包裝陳列正面主視覺）">
-              <img src="assets/graphic/pkg-chicken-01-main.webp" alt="SWEET CHICKEN PARADISE · 雞樂園 立體包裝陳列正面主視覺" width="1248" height="795" loading="lazy" decoding="async">
-            </div>
-
-            <!-- 下排左：販賣部包裝刀模展開圖 -->
-            <div class="zine-card chicken-half reveal-on-scroll delay-2" data-title="雞樂園 · 販賣部包裝刀模展開與票券周邊設計">
-              <img src="assets/graphic/pkg-chicken-02-diecut.webp" alt="雞樂園 · 販賣部包裝刀模展開與票券周邊設計" width="1600" height="1120" loading="lazy" decoding="async">
-            </div>
-
-            <!-- 下排右：主視覺插畫背板 -->
-            <div class="zine-card chicken-half reveal-on-scroll delay-3" data-title="雞樂園 · 主視覺插畫與摩天輪背板設計">
-              <img src="assets/graphic/pkg-chicken-03-backdrop.webp" alt="雞樂園 · 主視覺插畫與摩天輪背板設計" width="1600" height="1120" loading="lazy" decoding="async">
-            </div>
-          </div>
-        </section>
-
-        <!-- 專案 04：BUTTERFLY DANCE · 蝴蝶舞曲 香水禮盒 (縱向獨立單元，與雞樂園隔開) -->
-        <section class="zine-project-unit reveal-on-scroll">
-          <div class="zine-project-header">
-            <div class="zine-meta">
-              <h2 class="zine-title">BUTTERFLY DANCE · 蝴蝶舞曲 香水禮盒</h2>
-            </div>
-          </div>
-
-          <div class="asym-grid-perfume">
-            <div class="zine-card perfume-main reveal-on-scroll delay-1" data-title="BUTTERFLY DANCE · 蝴蝶舞曲 香氛精裝禮盒包裝設計">
-              <img src="assets/graphic/pkg-butterfly-01-main.webp" alt="BUTTERFLY DANCE · 蝴蝶舞曲 香氛精裝禮盒包裝設計" width="864" height="1071" loading="lazy" decoding="async">
-            </div>
+          <div class="pkg-duo-col pkg-duo-perfume">
+            <div class="zine-project-header"><div class="zine-meta"><h2 class="zine-title">蝴蝶舞曲 香水禮盒</h2></div></div>
+            <div class="zine-card reveal-on-scroll delay-2" data-title="蝴蝶舞曲 香氛精裝禮盒包裝設計">
+                <img src="assets/graphic/pkg-butterfly-01-main.webp" alt="蝴蝶舞曲 香氛精裝禮盒包裝設計" width="864" height="1071" loading="lazy" decoding="async">
+              </div>
           </div>
         </section>
 
