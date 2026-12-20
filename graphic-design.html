@@ -38,7 +38,7 @@
       --font-title: "Noto Serif TC", "Songti TC", Georgia, serif;
       --font-body: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
       --font-mono: "Space Mono", monospace;
-      --max-width: 1400px;
+      --max-width: 1080px;
       --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
       --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -410,53 +410,76 @@
       transform: none !important;
     }
 
-    /* 【包裝排版佈局】：財神爺放一起、雞樂園與香水隔開 */
+    /* 【包裝排版佈局】：祈福堂·五福發財糕 3 排雜誌網格（12欄全景 + 6/6雙欄 + 4/4/4三欄） */
     .asym-grid-god {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 24px;
-      align-items: start;
+      gap: 20px;
+      align-items: stretch;
     }
 
-    .god-main {
-      grid-column: 1 / span 7;
+    .asym-grid-god .zine-card {
+      display: flex;
+      flex-direction: column;
+      background: #FBF9F3;
     }
 
-    .god-unfold {
-      grid-column: 8 / span 5;
-      margin-top: 2rem;
+    .asym-grid-god .zine-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
-    .god-draft {
-      grid-column: 2 / span 5;
-      margin-top: 1rem;
+    .god-row1-full {
+      grid-column: 1 / span 12;
     }
 
-    .god-desc {
-      grid-column: 7 / span 6;
-      margin-top: -1.5rem;
+    .god-row2-half {
+      grid-column: span 6;
     }
 
-    /* 雞樂園：橫幅寬版展示 */
+    .god-row3-third {
+      grid-column: span 4;
+    }
+
+    /* 雞樂園：上滿版正面棚拍主視覺 + 下雙欄原創平面展開圖 */
     .asym-grid-chicken {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 24px;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .asym-grid-chicken .zine-card {
+      display: flex;
+      flex-direction: column;
+      background: #FBF9F3;
+    }
+
+    .asym-grid-chicken .zine-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
 
     .chicken-main {
-      grid-column: 1 / span 10;
+      grid-column: 1 / span 12;
     }
 
-    /* 香水：縱向修長展示，居中偏左 */
+    .chicken-half {
+      grid-column: span 6;
+    }
+
+    /* 香水：正面棚拍禮盒全套單張居中精緻展示 */
     .asym-grid-perfume {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 24px;
+      gap: 20px;
     }
 
     .perfume-main {
-      grid-column: 3 / span 6;
+      grid-column: 4 / span 6;
+      background: #FBF9F3;
     }
 
     /* =========================================================
@@ -679,19 +702,19 @@
     .poster-exhibition-grid {
       display: grid;
       grid-template-columns: repeat(12, 1fr);
-      gap: 36px;
+      gap: 44px;
       align-items: start;
     }
 
     .poster-art-column {
-      grid-column: 1 / span 7;
+      grid-column: 1 / span 6;
     }
 
     .poster-info-column {
-      grid-column: 8 / span 5;
+      grid-column: 7 / span 6;
       display: flex;
       flex-direction: column;
-      gap: 1.8rem;
+      gap: 1.5rem;
     }
 
     @media (max-width: 900px) {
@@ -703,12 +726,14 @@
       }
     }
 
+    /* 作品卡片：全直角、無襯框貼邊（方案 B）、無任何 hover 變形或陰影效果 */
     .poster-art-frame {
       border: 1px solid var(--line);
       background: var(--bg);
-      padding: 12px;
+      padding: 0;
       cursor: pointer;
       position: relative;
+      max-width: 88%;
       transition: border-color 0.25s ease, transform 0.35s var(--ease-spring);
     }
 
@@ -1446,10 +1471,107 @@
 
       <!-- ========================================================
            分類三：視覺海報 (POSTER DESIGN)
-           - 專案：數位拼貼海報《夏日切片》
-           - 展覽級畫框陳列、作品理念、視覺符號解構、色彩配置與作品規格
+           - 專案 01：概念活動海報《楊逵文學青年創作營》（課程企劃概念設計，非真實舉辦活動）
+           - 專案 02：數位拼貼海報《夏日切片》
            ======================================================== -->
       <div id="poster-section" class="category-section">
+
+        <!-- 專案 01：概念活動海報《楊逵文學青年創作營》 -->
+        <section class="zine-project-unit reveal-on-scroll">
+          <div class="zine-project-header">
+            <div class="zine-meta">
+              <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 0.4rem; flex-wrap: wrap;">
+                <span class="stamp-badge">CONCEPT EVENT POSTER · 概念企劃作品（非實際舉辦活動）</span>
+                <span class="font-decor" style="font-size: 0.65rem; color: var(--accent);">1414 × 2000 PX</span>
+              </div>
+              <h2 class="zine-title">概念活動海報《楊逵文學青年創作營》</h2>
+              <p style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.7; margin-top: 0.5rem; max-width: 880px;">
+                以臺灣文學家楊逵為主題之課程活動企劃與海報視覺設計（模擬徵選概念作品，非實際舉辦活動）。結合〈壓不扁的玫瑰花〉與〈送報伕〉兩大經典意象，將邁步前行的送報青年與盛放玫瑰融為一體，傳達文學與自由藝術的生命力。
+              </p>
+            </div>
+          </div>
+
+          <!-- 海報展覽雙欄佈局 (左圖 + 右企劃與視覺解構) -->
+          <div class="poster-exhibition-grid">
+
+            <!-- 左側：海報展示 (無襯框貼邊 + 適度縮減寬度留白，支援點擊燈箱放大) -->
+            <div class="poster-art-column">
+              <div class="poster-art-frame zine-card" data-title="概念活動海報《楊逵文學青年創作營》（課程企劃概念作品 · 1414 × 2000 px）">
+                <img src="assets/graphic/poster/poster-yang-kui.webp" alt="概念活動海報《楊逵文學青年創作營》" width="1200" height="1697" loading="lazy" decoding="async">
+                <div class="deck-screen-overlay-hint" style="opacity: 1;">點擊放大檢視 ↗</div>
+              </div>
+            </div>
+
+            <!-- 右側：活動企劃發想、兩大工作坊設定與調色盤 -->
+            <div class="poster-info-column">
+
+              <!-- 企劃理念卡片 -->
+              <div class="poster-concept-card">
+                <h3 class="poster-concept-title">企劃發想與視覺構思</h3>
+                <p class="poster-concept-text">
+                  本案為結合「文學共讀」與「藝術創作」之暑期青年創作營概念企劃。視覺中心以手捧報紙大步前行的〈送報伕〉青年剪影為主體，身後綻放出象徵反抗、奮起與自由精神的〈壓不扁的玫瑰花〉，搭配紙張肌理底紋與左右對稱直排副標，呼應文學傳承與自由創作的核心命題。
+                </p>
+              </div>
+
+              <!-- 兩大創作坊企劃內容 -->
+              <div class="poster-concept-card">
+                <h4 class="font-decor" style="font-size: 0.95rem; color: var(--text); letter-spacing: 1px; margin-bottom: 0.75rem;">
+                  ✦ 雙組別工作坊企劃 (WORKSHOP CONCEPT)
+                </h4>
+                <ul style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.8; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 8px;">
+                  <li><strong>《壓不扁的玫瑰花》文學繪畫創作坊：</strong>透過文學共讀理解作品蘊含的堅韌與自由精神，引導參與者將文字意象轉化為個人玫瑰繪畫創作並進行成果展演。</li>
+                  <li><strong>《送報伕》舞台戲劇創作坊：</strong>剖析小說情節、人物性格與社會現實，將文學故事改編為肢體語言與舞台戲劇演出，探索信念與自我價值。</li>
+                </ul>
+              </div>
+
+              <!-- 色彩配置晶片 -->
+              <div class="poster-concept-card">
+                <h4 class="font-decor" style="font-size: 0.95rem; color: var(--text); letter-spacing: 1px; margin-bottom: 0.5rem;">
+                  ✦ 色彩配置 (COLOR PALETTE)
+                </h4>
+                <div class="palette-list">
+                  <div class="palette-item">
+                    <span class="color-chip" style="background-color: #ab4c31;"></span>
+                    <span>#AB4C31 · 玫瑰磚紅 (Rose Terracotta)</span>
+                  </div>
+                  <div class="palette-item">
+                    <span class="color-chip" style="background-color: #708368;"></span>
+                    <span>#708368 · 橄欖灰綠 (Olive Sage)</span>
+                  </div>
+                  <div class="palette-item">
+                    <span class="color-chip" style="background-color: #e6d68e;"></span>
+                    <span>#E6D68E · 晨光暖黃 (Morning Ochre)</span>
+                  </div>
+                  <div class="palette-item">
+                    <span class="color-chip" style="background-color: #f6f6ec; border-color: var(--line);"></span>
+                    <span>#F6F6EC · 宣紙米白 (Textured Ivory)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- 作品規格 -->
+              <div class="poster-concept-card">
+                <h4 class="font-decor" style="font-size: 0.95rem; color: var(--text); letter-spacing: 1px; margin-bottom: 0.4rem;">
+                  ✦ 作品性質與規格 (SPECIFICATIONS)
+                </h4>
+                <table class="specs-table">
+                  <tbody>
+                    <tr>
+                      <td class="specs-label">性質</td>
+                      <td class="specs-val">課程活動企劃 ＆ 概念主視覺海報（模擬提案，非實際活動）</td>
+                    </tr>
+                    <tr>
+                      <td class="specs-label">尺寸</td>
+                      <td class="specs-val">1414 × 2000 px</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
 
         <section class="zine-project-unit reveal-on-scroll">
           <div class="zine-project-header">
@@ -1572,26 +1694,36 @@
             </div>
           </div>
 
-          <!-- 財神爺包裝 4 張放一起 (pkg-02, pkg-03, pkg-04, pkg-06) -->
+          <!-- 財神爺包裝 3 排雜誌網格（清透自然日光淡米白色調統一） -->
           <div class="asym-grid-god">
-            <!-- 1. 主視覺 (pkg-02) -->
-            <div class="zine-card god-main reveal-on-scroll delay-1" data-title="祈福堂 · 五福發財糕 禮盒主視覺">
-              <img src="assets/graphic/pkg-02.webp" alt="祈福堂 · 五福發財糕 禮盒主視覺" width="1200" height="988" loading="lazy" decoding="async">
+            <!-- 第一排：五路財神發糕五杯一排無接縫全景 -->
+            <div class="zine-card god-row1-full reveal-on-scroll delay-1" data-title="祈福堂 · 五福發財糕（五路財神系列全景）">
+              <img src="assets/graphic/pkg-fagao-01-panorama.webp" alt="祈福堂 · 五福發財糕 五路財神系列全景" width="2200" height="372" loading="lazy" decoding="async">
             </div>
 
-            <!-- 2. 刀模展開圖 (pkg-03) -->
-            <div class="zine-card god-unfold reveal-on-scroll delay-2" data-title="祈福堂 · 包裝刀模與結構展開圖">
-              <img src="assets/graphic/pkg-03.webp" alt="祈福堂 · 包裝刀模與結構展開圖" width="1515" height="1150" loading="lazy" decoding="async">
+            <!-- 第二排左：3 入斜排財神杯 -->
+            <div class="zine-card god-row2-half reveal-on-scroll delay-2" data-title="祈福堂 · 五福發財糕（3 入財神杯包裝視覺）">
+              <img src="assets/graphic/pkg-fagao-02-cups.webp" alt="祈福堂 · 五福發財糕 3 入財神杯包裝視覺" width="1600" height="1066" loading="lazy" decoding="async">
             </div>
 
-            <!-- 3. 盒型打樣與草稿 (pkg-04) -->
-            <div class="zine-card god-draft reveal-on-scroll delay-3" data-title="祈福堂 · 盒型打樣與手繪結構草稿">
-              <img src="assets/graphic/pkg-04.webp" alt="祈福堂 · 盒型打樣與手繪結構草稿" width="1200" height="977" loading="lazy" decoding="async">
+            <!-- 第二排右：紅色五行摺頁小卡 -->
+            <div class="zine-card god-row2-half reveal-on-scroll delay-2" data-title="祈福堂 · 五行財神與發財糕設計摺頁小卡">
+              <img src="assets/graphic/pkg-fagao-03-card.webp" alt="祈福堂 · 五行財神與發財糕設計摺頁小卡" width="1600" height="1066" loading="lazy" decoding="async">
             </div>
 
-            <!-- 4. 五行財神理念說明 (pkg-06) -->
-            <div class="zine-card god-desc reveal-on-scroll delay-4" data-title="祈福堂 · 五行財神與發財糕設計說明">
-              <img src="assets/graphic/pkg-06.webp" alt="祈福堂 · 五行財神與發財糕設計說明" width="1125" height="487" loading="lazy" decoding="async">
+            <!-- 第三排左：五款五行官帽杯套刀模展開圖 -->
+            <div class="zine-card god-row3-third reveal-on-scroll delay-3" data-title="祈福堂 · 五行財神官帽杯套平面結構與紋樣展開">
+              <img src="assets/graphic/pkg-fagao-04-sleeves.webp" alt="祈福堂 · 五行財神官帽杯套平面結構與紋樣展開" width="1400" height="1172" loading="lazy" decoding="async">
+            </div>
+
+            <!-- 第三排中：祈福堂實體打樣陳列 -->
+            <div class="zine-card god-row3-third reveal-on-scroll delay-3" data-title="祈福堂 · 盒型與展示台實體打樣陳列">
+              <img src="assets/graphic/pkg-fagao-05-display.webp" alt="祈福堂 · 盒型與展示台實體打樣陳列" width="1200" height="988" loading="lazy" decoding="async">
+            </div>
+
+            <!-- 第三排右：祈福堂牌樓平面圖 -->
+            <div class="zine-card god-row3-third reveal-on-scroll delay-4" data-title="祈福堂 · 廟宇牌樓展示立牌平面視覺">
+              <img src="assets/graphic/pkg-fagao-06-arch.webp" alt="祈福堂 · 廟宇牌樓展示立牌平面視覺" width="1400" height="1172" loading="lazy" decoding="async">
             </div>
           </div>
         </section>
@@ -1605,8 +1737,19 @@
           </div>
 
           <div class="asym-grid-chicken">
-            <div class="zine-card chicken-main reveal-on-scroll delay-1" data-title="雞樂園 · 品牌外盒封套與包裝視覺">
-              <img src="assets/graphic/pkg-05.webp" alt="雞樂園 · 品牌外盒封套與包裝視覺" width="1600" height="872" loading="lazy" decoding="async">
+            <!-- 上排滿版：雞樂園正面平視棚拍主視覺 -->
+            <div class="zine-card chicken-main reveal-on-scroll delay-1" data-title="SWEET CHICKEN PARADISE · 雞樂園（立體包裝陳列正面主視覺）">
+              <img src="assets/graphic/pkg-chicken-01-main.webp" alt="SWEET CHICKEN PARADISE · 雞樂園 立體包裝陳列正面主視覺" width="1248" height="795" loading="lazy" decoding="async">
+            </div>
+
+            <!-- 下排左：販賣部包裝刀模展開圖 -->
+            <div class="zine-card chicken-half reveal-on-scroll delay-2" data-title="雞樂園 · 販賣部包裝刀模展開與票券周邊設計">
+              <img src="assets/graphic/pkg-chicken-02-diecut.webp" alt="雞樂園 · 販賣部包裝刀模展開與票券周邊設計" width="1600" height="1120" loading="lazy" decoding="async">
+            </div>
+
+            <!-- 下排右：主視覺插畫背板 -->
+            <div class="zine-card chicken-half reveal-on-scroll delay-3" data-title="雞樂園 · 主視覺插畫與摩天輪背板設計">
+              <img src="assets/graphic/pkg-chicken-03-backdrop.webp" alt="雞樂園 · 主視覺插畫與摩天輪背板設計" width="1600" height="1120" loading="lazy" decoding="async">
             </div>
           </div>
         </section>
@@ -1620,8 +1763,8 @@
           </div>
 
           <div class="asym-grid-perfume">
-            <div class="zine-card perfume-main reveal-on-scroll delay-1" data-title="蝴蝶舞曲 · 香氛精裝禮盒包裝設計">
-              <img src="assets/graphic/pkg-01.webp" alt="蝴蝶舞曲 · 香氛精裝禮盒包裝設計" width="1333" height="1600" loading="lazy" decoding="async">
+            <div class="zine-card perfume-main reveal-on-scroll delay-1" data-title="BUTTERFLY DANCE · 蝴蝶舞曲 香氛精裝禮盒包裝設計">
+              <img src="assets/graphic/pkg-butterfly-01-main.webp" alt="BUTTERFLY DANCE · 蝴蝶舞曲 香氛精裝禮盒包裝設計" width="864" height="1071" loading="lazy" decoding="async">
             </div>
           </div>
         </section>

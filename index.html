@@ -214,7 +214,7 @@
     .hero-section {
       padding: 84px 40px 72px;
       border-bottom: 1px solid var(--line);
-      max-width: 1320px;
+      max-width: 1080px;
       margin: 0 auto;
       width: 100%;
     }
@@ -356,10 +356,10 @@
       line-height: 1.55;
     }
 
-    /* 作品展示區塊 (Awwwards 規格雙欄錯落與流動排版) */
+    /* 作品展示區塊 (收斂版寬 1080px + 充裕負空間呼吸感) */
     .portfolio-section {
-      padding: 80px 40px 120px;
-      max-width: 1320px;
+      padding: 84px 40px 128px;
+      max-width: 1080px;
       margin: 0 auto;
       width: 100%;
       flex: 1;
@@ -390,18 +390,31 @@
       color: var(--text-muted);
     }
 
-    /* 雙欄錯落排版 (Staggered 2-Column Grid) */
+    /* 雙欄錯落排版 (Staggered 2-Column Grid：加大左右與上下呼吸留白) */
     .works-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 56px;
+      column-gap: 72px;
       align-items: start;
     }
 
     .works-col {
       display: flex;
       flex-direction: column;
-      gap: 72px;
+      gap: 88px;
+    }
+
+    /* 直式長圖不裁切等比縮減寬度（做法 2：保留完整構圖，周圍留出米白負空間呼吸區） */
+    @media (min-width: 769px) {
+      .project-card--portrait {
+        max-width: 78%;
+      }
+      .project-card--tall {
+        max-width: 72%;
+      }
+      .works-col--right .project-card--portrait {
+        margin-right: auto;
+      }
     }
 
     /* 右欄垂直錯落位移：打破機械對齊，營造雜誌版面律動感 */
@@ -765,7 +778,7 @@
 <section class="portfolio-section" id="works">
   <div class="section-header">
     <span class="section-label">SELECTED WORKS</span>
-    <span class="section-counter">07 ARCHIVED</span>
+    <span class="section-counter">08 ARCHIVED</span>
   </div>
   
   <!-- 雙欄錯落排版 (Staggered 2-Column Grid) -->
@@ -775,7 +788,7 @@
     <div class="works-col works-col--left">
       
       <!-- 專案 01：陌生益所 -->
-      <article class="project-card fade-in" style="--order: 1;">
+      <article class="project-card project-card--tall fade-in" style="--order: 1;">
         <a href="stranger.html" class="card-inner" aria-label="查看 陌生益所 專案完整內容">
           <div class="card-info">
             <h2 class="card-title">陌生益所</h2>
@@ -820,6 +833,24 @@
           <div class="card-visual">
             <div class="card-parallax-wrap">
               <img src="assets/graphic/presentation/frida/frida-01.webp" alt="視覺簡報排版 · 專題研究" class="card-img" width="1024" height="768" loading="lazy" decoding="async">
+            </div>
+            <div class="card-overlay" aria-hidden="true">
+              <span class="card-pill">View Project ↗</span>
+            </div>
+          </div>
+        </a>
+      </article>
+
+      <!-- 專案 07：概念活動海報《楊逵文學青年創作營》 -->
+      <article class="project-card project-card--portrait fade-in" style="--order: 7;">
+        <a href="graphic-design.html#poster" class="card-inner" aria-label="查看 楊逵文學青年創作營 概念活動海報">
+          <div class="card-info">
+            <h2 class="card-title">《楊逵文學青年創作營》概念海報</h2>
+            <p class="card-desc">活動企劃與主視覺設計 · 課程概念作品</p>
+          </div>
+          <div class="card-visual">
+            <div class="card-parallax-wrap">
+              <img src="assets/graphic/poster/poster-yang-kui.webp" alt="楊逵文學青年創作營 概念活動海報" class="card-img" width="1200" height="1697" loading="lazy" decoding="async">
             </div>
             <div class="card-overlay" aria-hidden="true">
               <span class="card-pill">View Project ↗</span>
@@ -878,7 +909,7 @@
           </div>
           <div class="card-visual">
             <div class="card-parallax-wrap">
-              <img src="assets/graphic/pkg-02.webp" alt="祈福堂 · 五福發財糕 平面包裝設計" class="card-img" width="1200" height="988" loading="lazy" decoding="async">
+              <img src="assets/graphic/pkg-fagao-02-cups.webp" alt="祈福堂 · 五福發財糕 平面包裝設計" class="card-img" width="1600" height="1066" loading="lazy" decoding="async">
             </div>
             <div class="card-overlay" aria-hidden="true">
               <span class="card-pill">View Project ↗</span>
@@ -887,8 +918,8 @@
         </a>
       </article>
 
-      <!-- 專案 07：數位拼貼海報《夏日切片》 -->
-      <article class="project-card fade-in" style="--order: 7;">
+      <!-- 專案 08：數位拼貼海報《夏日切片》 -->
+      <article class="project-card project-card--portrait fade-in" style="--order: 8;">
         <a href="graphic-design.html#poster" class="card-inner" aria-label="查看 數位拼貼海報 專案完整內容">
           <div class="card-info">
             <h2 class="card-title">數位拼貼海報《夏日切片》</h2>
